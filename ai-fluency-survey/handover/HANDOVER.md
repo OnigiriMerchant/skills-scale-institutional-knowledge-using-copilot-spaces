@@ -1,5 +1,8 @@
 # HANDOVER — AI Fluency Survey: build, score, analyze
 
+> **Human organizer:** your plain-language step-by-step guide is
+> [`START-HERE.md`](START-HERE.md). This file is for the AI assistant.
+
 **Read this first.** This file briefs the AI coding assistant (GitHub Copilot,
 Claude Opus 5 model, VS Code) taking over this project on the work laptop. It
 describes what exists, what has been decided, and what to build next.

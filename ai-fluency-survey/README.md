@@ -11,7 +11,8 @@ type, the answer options, and (where applicable) the scoring points.
 |---|---|
 | [`survey-questions.md`](survey-questions.md) | The full question bank: intro copy, all 20 questions with Monday field types, options, and points. The 10 questions tagged **[Short]** form the short version on their own. |
 | `README.md` (this file) | How to use the results, how to build the form in Monday, and how to score. |
-| [`handover/`](handover/) | Automation handover for an AI coding assistant: build the WorkForm via the Monday.com API, score responses automatically, AI-analyze the results. Start at [`handover/HANDOVER.md`](handover/HANDOVER.md). The manual build steps below remain the no-code fallback. |
+| [`handover/START-HERE.md`](handover/START-HERE.md) | **Organizer's step-by-step guide** — nine plain-language steps to set up, launch, score, and analyze the survey from a work laptop. Start here. |
+| [`handover/`](handover/) | Automation handover for an AI coding assistant: build the WorkForm via the Monday.com API, score responses automatically, AI-analyze the results. The assistant starts at [`handover/HANDOVER.md`](handover/HANDOVER.md). The manual build steps below remain the no-code fallback. |
 
 ---
 
