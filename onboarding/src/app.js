@@ -94,15 +94,18 @@
     return 5;
   }
 
-  /* ── ring component ───────────────────────────────────────────── */
+  /* ── small components ─────────────────────────────────────────── */
+  function roundel(num, color, done, size) {
+    return `<span class="roundel ${size || ''} ${done ? 'done' : ''}" style="--rc:${color}" aria-hidden="true">${num}</span>`;
+  }
   function ring(pct, size, color, showText) {
     const r = (size - 8) / 2, c = 2 * Math.PI * r;
     const off = c * (1 - pct / 100);
-    return `<span class="ring" style="--rc:${color}"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${pct}%">
-      <circle class="track" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="5"/>
-      <circle class="val" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="5" stroke-linecap="round"
+    return `<span class="ring" style="--rgc:${color}"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${pct}%">
+      <circle class="track" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="4"/>
+      <circle class="val" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="4" stroke-linecap="round"
         stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
-      ${showText ? `<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="${size * 0.26}">${pct}%</text>` : ''}
+      ${showText ? `<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="${size * 0.24}">${pct}</text>` : ''}
     </svg></span>`;
   }
 
@@ -110,24 +113,32 @@
   const VIEWS = ['home', 'day1', 'day2', 'day3', 'day4', 'day5', 'glossary', 'resources', 'gates', 'levelup', 'export'];
   let activeView = 'home';
 
-  function renderTabs() {
-    const tabs = [];
-    const mk = (view, inner, cur) => `<button type="button" class="tab" data-nav="${view}" aria-current="${cur}">${inner}</button>`;
-    tabs.push(mk('home', `🏠 ${bi(C.ui.nav.home)}`, activeView === 'home'));
-    for (const d of C.days) {
-      const pct = dayPct(d);
-      const dotCls = pct === 100 ? 'done' : pct > 0 ? 'half' : '';
-      tabs.push(`<button type="button" class="tab" style="--dc:var(--d${d.num})" data-nav="day${d.num}" aria-current="${activeView === 'day' + d.num}">
-        <span class="dot ${dotCls}"></span>${bi(C.ui.board.day)} ${d.num}</button>`);
-    }
-    tabs.push(mk('glossary', `📖 ${bi(C.ui.nav.glossary)}`, activeView === 'glossary'));
-    tabs.push(mk('resources', `🔗 ${bi(C.ui.nav.resources)}`, activeView === 'resources'));
-    tabs.push(mk('gates', `🎖 ${bi(C.ui.nav.gates)}`, activeView === 'gates'));
-    tabs.push(mk('levelup', `🧗 ${bi(C.ui.nav.levelup)}`, activeView === 'levelup'));
-    tabs.push(mk('export', `🎫 ${bi(C.ui.nav.export)}`, activeView === 'export'));
+  function renderNav() {
     const nav = $('#nav-tabs');
-    nav.innerHTML = tabs.join('');
-    $$('.tab', nav).forEach((b) => b.addEventListener('click', () => show(b.dataset.nav)));
+    const link = (view, label) =>
+      `<button type="button" class="nav-link" data-nav="${view}" aria-current="${activeView === view}">${bi(label)}</button>`;
+    // the line itself is the day navigation
+    let line = '<div class="line-nav" role="group" aria-label="Days">';
+    C.days.forEach((d, i) => {
+      const pct = dayPct(d);
+      if (i > 0) line += `<span class="seg ${dayPct(C.days[i - 1]) === 100 ? 'filled' : ''}"></span>`;
+      line += `<button type="button" class="stop" data-nav="day${d.num}" aria-current="${activeView === 'day' + d.num}"
+        aria-label="${t(C.ui.board.day)} ${d.num} — ${t(d.title)} (${pct}%)">
+        ${roundel(d.num, `var(--d${d.num})`, pct === 100, 'sm')}</button>`;
+    });
+    line += '</div>';
+    nav.innerHTML = [
+      link('home', C.ui.nav.home),
+      line,
+      '<span class="nav-divider" aria-hidden="true"></span>',
+      link('glossary', C.ui.nav.glossary),
+      link('resources', C.ui.nav.resources),
+      link('gates', C.ui.nav.gates),
+      link('levelup', C.ui.nav.levelup),
+      link('export', C.ui.nav.export),
+    ].join('');
+    $$('[data-nav]', nav).forEach((b) => b.addEventListener('click', () => show(b.dataset.nav)));
+    $('#overall-pct').textContent = `${overallPct()}%`;
   }
 
   function show(view) {
@@ -144,7 +155,7 @@
     else if (view === 'gates') renderGates(section);
     else if (view === 'levelup') renderLevelup(section);
     else if (view === 'export') renderExport(section);
-    renderTabs();
+    renderNav();
     try { if (('#/' + view) !== location.hash) history.replaceState(null, '', '#/' + view); } catch (e) { /* sandboxed */ }
     try { window.scrollTo({ top: 0 }); } catch (e) { /* noop */ }
   }
@@ -168,7 +179,7 @@
     const ctx = canvas.getContext('2d');
     canvas.width = innerWidth; canvas.height = innerHeight;
     const colors = ['--d1', '--d2', '--d3', '--d4', '--d5', '--accent'].map((v) =>
-      getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#2E5BE6');
+      getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#1E4FD8');
     const parts = Array.from({ length: 130 }, () => ({
       x: canvas.width / 2 + (Math.random() - 0.5) * 240,
       y: canvas.height * 0.35,
@@ -206,7 +217,7 @@
         toast(daysCompleted() === 5 ? C.ui.celebrate.allDone : C.ui.celebrate.dayDone);
       }
     }
-    renderTabs();
+    renderNav();
   }
 
   /* ── quiz engine ──────────────────────────────────────────────── */
@@ -222,7 +233,7 @@
       const scoreTxt = r.attempts
         ? `${bi(C.ui.quiz.best)}: ${r.best}/${opts.questions.length} · ${r.attempts} ${bi(C.ui.quiz.attempts)}`
         : '';
-      return `<div class="q-head"><h2>${opts.icon || '📝'} ${bi(opts.title)}</h2><span class="q-score">${scoreTxt}</span></div>
+      return `<div class="q-head"><h2>${bi(opts.title)}</h2><span class="q-score">${scoreTxt}</span></div>
         ${opts.hint ? `<div class="opt-hint">${bi(opts.hint)}</div>` : ''}`;
     }
 
@@ -262,7 +273,7 @@
         const answerBtns = opts.variant === 'street' ? $$('.signal', div) : $$('.choice', div);
         answerBtns.forEach((btn) => btn.addEventListener('click', () => {
           const pick = opts.variant === 'street' ? btn.dataset.sig : Number(btn.dataset.c);
-          const correct = opts.variant === 'street' ? pick === q.answer : pick === q.answer;
+          const correct = pick === q.answer;
           if (correct) score++;
           answerBtns.forEach((b) => {
             b.disabled = true;
@@ -301,7 +312,7 @@
           const d = C.days[opts.dayNum - 1];
           if (dayPct(d) === 100) { confetti(); toast(daysCompleted() === 5 ? C.ui.celebrate.allDone : C.ui.celebrate.dayDone); }
         }
-        renderTabs();
+        renderNav();
       }
 
       question();
@@ -319,9 +330,9 @@
     return el;
   }
   const LOOP_CAPTIONS = [
-    { en: '🔍 Gather: it reads files, asks questions, searches — building an accurate picture before touching anything.', ja: '🔍 収集：ファイルを読み、質問し、検索する——手を付ける前に正確な全体像を作ります。' },
-    { en: '⚡ Act: it edits a file or runs a command — one concrete step, under your permission settings.', ja: '⚡ 行動：ファイルを編集し、コマンドを実行する——あなたの権限設定のもとで、具体的な一歩を。' },
-    { en: '✅ Verify: did it actually work? Tests, checks, re-reading — the result feeds the next lap.', ja: '✅ 検証：本当にうまくいった？テスト・チェック・読み直し——その結果が次の周回の材料になります。' },
+    { en: 'Gather: it reads files, asks questions, searches — building an accurate picture before touching anything.', ja: '収集：ファイルを読み、質問し、検索する——手を付ける前に正確な全体像を作ります。' },
+    { en: 'Act: it edits a file or runs a command — one concrete step, under your permission settings.', ja: '行動：ファイルを編集し、コマンドを実行する——あなたの権限設定のもとで、具体的な一歩を。' },
+    { en: 'Verify: did it actually work? Tests, checks, re-reading — the result feeds the next lap.', ja: '検証：本当にうまくいった？テスト・チェック・読み直し——その結果が次の周回の材料になります。' },
   ];
   function wireLoop(el) {
     let phase = -1;
@@ -337,7 +348,7 @@
   const CTX_CAPTIONS = {
     low: { en: 'Plenty of room — responses stay sharp.', ja: '余裕たっぷり——回答は切れ味抜群です。' },
     mid: { en: 'Filling up — still fine. Stay focused on one task per session.', ja: '埋まってきましたが、まだ大丈夫。1セッション1タスクを意識しましょう。' },
-    high: { en: '⚠️ Context rot territory: early details are fading. Summarize and start fresh (/compact, /clear). Note the 📌 sticky note survives!', ja: '⚠️ 劣化ゾーン：初期の内容が霞んでいます。要約して新しいセッションへ（/compact・/clear）。📌 付箋（CLAUDE.md）は生き残ることに注目！' },
+    high: { en: 'Context rot territory: early details are fading. Summarize and start fresh (/compact, /clear). Note the sticky note survives!', ja: '劣化ゾーン：初期の内容が霞んでいます。要約して新しいセッションへ（/compact・/clear）。付箋（CLAUDE.md）は生き残ることに注目！' },
   };
   function wireCtx(el) {
     const bar = $('[data-ctx-bar]', el);
@@ -372,46 +383,49 @@
     else if (name === 'modes') wireModes(el);
   }
 
-  /* ── resource card ────────────────────────────────────────────── */
-  function resCard(r, dayNum) {
+  /* ── resource row ─────────────────────────────────────────────── */
+  function resRow(r, dayNum) {
     const checkId = dayNum ? `day${dayNum}:res:${r.id}` : null;
     const checked = checkId && state.checks[checkId] ? 'checked' : '';
-    return `<div class="res-card">
-      <div class="r-meta">
-        ${r.top ? `<span class="r-top">⭐ ${bi(C.ui.resources.topPick)}</span>` : ''}
-        ${r.track === 'levelup' ? `<span class="r-top" style="color:var(--d4);background:var(--d4-soft)">🧗 ${bi(C.ui.resources.levelupBadge)}</span>` : ''}
-        <span class="r-fmt">${bi(C.ui.resources.formats[r.format])}</span>
-        <span class="r-lvl">${bi(C.ui.resources.levels[r.level - 1])}</span>
-        <span class="r-min">${r.minutes} min</span>
-      </div>
+    const color = r.day >= 1 && r.day <= 5 ? `var(--d${r.day})` : 'var(--d4)';
+    const meta = [
+      `<b>${t(C.ui.resources.formats[r.format]).toUpperCase()}</b>`,
+      `${r.minutes} MIN`,
+      t(C.ui.resources.levels[r.level - 1]).toUpperCase(),
+      r.top ? `<span class="star">★ ${t(C.ui.resources.topPick)}</span>` : '',
+      r.track === 'levelup' ? t(C.ui.resources.levelupBadge) : '',
+    ].filter(Boolean).join(' · ');
+    return `<div class="res-row" style="--dc:${color};--kc:${color}">
       <div class="r-title"><a href="${r.url}" target="_blank" rel="noopener noreferrer">${bi(r.title)} ↗</a></div>
       <div class="r-why">${bi(r.why)}</div>
+      <div class="r-meta kicker">${meta}</div>
       ${checkId ? `<label class="r-check"><input type="checkbox" data-check="${checkId}" ${checked}> ${bi(C.ui.day.markedDone)}</label>` : ''}
     </div>`;
   }
-  function wireChecks(section, dayNum) {
+  function wireDayChecks(section) {
     $$('input[data-check]', section).forEach((cb) => cb.addEventListener('change', () => {
-      setCheck(cb.dataset.check, cb.checked, dayNum);
+      const m = cb.dataset.check.match(/^day(\d)/);
+      setCheck(cb.dataset.check, cb.checked, m ? Number(m[1]) : null);
     }));
   }
 
   /* ── home view ────────────────────────────────────────────────── */
   function lineMapSvg() {
-    const W = 700, y = 46;
-    const xs = [70, 210, 350, 490, 630];
-    let out = `<svg viewBox="0 0 ${W} 96" role="img" aria-label="Line map of the 5 days">`;
-    out += `<line x1="${xs[0]}" y1="${y}" x2="${xs[4]}" y2="${y}" stroke="var(--border)" stroke-width="7" stroke-linecap="round"/>`;
-    const doneCount = C.days.filter((d) => dayPct(d) === 100).length;
+    const W = 640, y = 40;
+    const xs = [56, 188, 320, 452, 584];
+    let out = `<svg viewBox="0 0 ${W} 92" role="img" aria-label="Line map of the 5 days">`;
+    out += `<line x1="${xs[0]}" y1="${y}" x2="${xs[4]}" y2="${y}" stroke="var(--border)" stroke-width="5"/>`;
+    const doneCount = daysCompleted();
     if (doneCount > 0) {
-      out += `<line x1="${xs[0]}" y1="${y}" x2="${xs[Math.min(doneCount, 4)]}" y2="${y}" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>`;
+      out += `<line x1="${xs[0]}" y1="${y}" x2="${xs[Math.min(doneCount, 4)]}" y2="${y}" stroke="var(--accent)" stroke-width="5"/>`;
     }
     C.days.forEach((d, i) => {
       const pct = dayPct(d);
       const fill = pct === 100 ? `var(--d${d.num})` : 'var(--surface)';
-      out += `<circle cx="${xs[i]}" cy="${y}" r="15" fill="${fill}" stroke="var(--d${d.num})" stroke-width="4"/>`;
-      if (pct === 100) out += `<text x="${xs[i]}" y="${y + 5}" text-anchor="middle" font-size="14" fill="var(--surface)">✓</text>`;
-      out += `<text x="${xs[i]}" y="${y + 40}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink-2)">Day ${d.num}</text>`;
-      out += `<text x="${xs[i]}" y="${y - 28}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)"><tspan class="en">${d.station.en}</tspan><tspan class="ja" lang="ja">${d.station.ja}</tspan></text>`;
+      out += `<circle cx="${xs[i]}" cy="${y}" r="14" fill="${fill}" stroke="var(--d${d.num})" stroke-width="4"/>`;
+      if (pct === 100) out += `<path d="M ${xs[i] - 5} ${y} l 3.5 4 l 7 -8" stroke="var(--surface)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+      out += `<text x="${xs[i]}" y="${y + 36}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-2)" font-family="var(--font-mono)">${d.num}</text>`;
+      out += `<text x="${xs[i]}" y="${y - 26}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)"><tspan class="en">${d.station.en}</tspan><tspan class="ja" lang="ja">${d.station.ja}</tspan></text>`;
     });
     return out + '</svg>';
   }
@@ -424,45 +438,78 @@
     const ctaLabel = allDone ? bi(C.ui.heroDone)
       : started ? bi(C.ui.heroResume).replace('{n}', cur)
       : bi(C.ui.heroCta);
+    const statusOf = (pct) => pct === 100
+      ? `<span class="tt-status done">${bi(C.ui.board.statusDone)}</span>`
+      : pct > 0
+        ? `<span class="tt-status enroute">${bi(C.ui.board.statusEnRoute)}</span>`
+        : `<span class="tt-status new">${bi(C.ui.board.statusNew)}</span>`;
+
     section.innerHTML = `
       <div class="hero">
-        <canvas id="particles" aria-hidden="true"></canvas>
-        <div class="hero-content">
-          <span class="eyebrow">${bi(C.meta.program)}</span>
-          <h1>${bi(C.ui.appTitle)}</h1>
-          <p class="tagline">${bi(C.ui.appSubtitle)}</p>
-          <p class="meta">${bi(C.ui.heroMeta)}</p>
-          <div class="cta-row">
-            <button type="button" class="btn primary" data-nav-go="day${cur}">${ctaLabel} →</button>
-            <button type="button" class="btn" data-nav-go="gates">🎖 ${bi(C.ui.nav.gates)}</button>
+        <span class="kicker">${bi(C.meta.program)}</span>
+        <div class="ekimeihyo">
+          <div class="plate">
+            <h1>${bi(C.ui.appTitle)}</h1>
+            <div class="romaji">AI Onboarding Express</div>
           </div>
-          <div class="linemap">${lineMapSvg()}</div>
+          <div class="band">
+            <span class="tick">← ${bi(C.ui.sign.prevStation)}</span>
+            <span class="tick">${bi(C.ui.sign.nextStation)} →</span>
+          </div>
         </div>
+        <p class="tagline">${bi(C.ui.appSubtitle)}</p>
+        <p class="meta kicker">${bi(C.ui.heroMeta)}</p>
+        <div class="cta-row">
+          <button type="button" class="btn primary" data-nav-go="day${cur}">${ctaLabel} →</button>
+          <button type="button" class="link-btn" data-nav-go="gates">${bi(C.ui.nav.gates)}</button>
+        </div>
+        <div class="linemap">${lineMapSvg()}<div class="train-dot" data-train aria-hidden="true"></div></div>
       </div>
       <div class="cheer">
-        <span class="ring">${ring(overallPct(), 46, 'var(--accent)', true)}</span>
+        ${ring(overallPct(), 42, 'var(--accent)', true)}
         <span>${bi(C.ui.progress.encourage[done])}</span>
-        ${state.streak > 1 ? `<span class="streak">🔥 ${state.streak} ${bi(C.ui.progress.streak)}</span>` : ''}
+        ${state.streak > 1 ? `<span class="streak">${state.streak} ${t(C.ui.progress.streak).toUpperCase()}</span>` : ''}
       </div>
-      <div class="board">
-        <div class="board-head"><h2>🚉 ${bi(C.ui.board.title)}</h2><span class="line-name">${bi(C.ui.board.line)}</span></div>
+      <div class="timetable">
+        <div class="tt-caption"><h2>${bi(C.ui.board.title)}</h2><span class="kicker">${bi(C.ui.board.line)}</span></div>
+        <div class="tt-head">
+          <span></span>
+          <span class="kicker">${bi(C.ui.board.colStation)}</span>
+          <span class="kicker">${bi(C.ui.board.colTime)}</span>
+          <span class="kicker">${bi(C.ui.board.colStatus)}</span>
+          <span></span>
+        </div>
         ${C.days.map((d) => {
           const pct = dayPct(d);
           const btnLabel = pct === 100 ? C.ui.board.review : pct > 0 ? C.ui.board.continue : C.ui.board.start;
-          return `<div class="board-row ${pct === 100 ? 'done' : ''}" style="--dc:var(--d${d.num})">
-            <div class="station-mark">${pct === 100 ? '✓' : d.num}</div>
+          return `<div class="tt-row" style="--dc:var(--d${d.num})">
+            ${roundel(d.num, `var(--d${d.num})`, pct === 100)}
             <div>
-              <div class="b-station">${bi(d.station)}</div>
-              <div class="b-title">${bi(d.title)}</div>
-              <div class="b-tag">${bi(d.tagline)}</div>
+              <div class="t-line-name">${bi(d.station)}</div>
+              <div class="t-station">${bi(d.title)}</div>
+              <div class="t-tag">${bi(d.tagline)}</div>
             </div>
-            <div class="b-min">≈${d.minutes} ${bi(C.ui.board.minutes)}<br><span class="progress-pill">${pct}%</span></div>
-            <div class="b-action"><button type="button" class="btn small ${pct === 100 ? '' : 'primary'}" data-nav-go="day${d.num}">${bi(btnLabel)}</button></div>
+            <span class="t-time">≈${d.minutes} MIN</span>
+            ${statusOf(pct)}
+            <div class="t-action"><button type="button" class="link-btn" data-nav-go="day${d.num}">${bi(btnLabel)} →</button></div>
           </div>`;
         }).join('')}
       </div>`;
     $$('[data-nav-go]', section).forEach((b) => b.addEventListener('click', () => show(b.dataset.navGo)));
-    initParticles();
+    // the little train
+    if (!reduceMotion) {
+      const map = $('.linemap', section);
+      const dot = $('[data-train]', section);
+      const place = () => {
+        const w = map.getBoundingClientRect().width;
+        dot.style.setProperty('--ride-x', (w * 0.9 - 30) + 'px');
+        dot.style.left = (w * 0.05) + 'px';
+        dot.style.top = (map.getBoundingClientRect().height * 0.38) + 'px';
+      };
+      place();
+      dot.classList.add('go');
+      window.addEventListener('resize', place);
+    }
   }
 
   /* ── day view ─────────────────────────────────────────────────── */
@@ -474,46 +521,42 @@
     section.innerHTML = '';
     const wrap = document.createElement('div');
     wrap.style.setProperty('--dc', `var(--d${num})`);
-    wrap.style.setProperty('--dsoft', `var(--d${num}-soft)`);
+    wrap.style.setProperty('--kc', `var(--d${num})`);
     section.appendChild(wrap);
 
     wrap.innerHTML = `
       <div class="day-hero">
-        <div class="b-station">🚉 ${bi(C.ui.board.day)} ${num} / 5 — ${bi(d.station)}</div>
-        <h1>${bi(d.title)}</h1>
-        <p class="tagline">${bi(d.tagline)}</p>
-        <div class="chips">
-          <span class="chip">⏱ ≈${d.minutes} ${bi(C.ui.board.minutes)}</span>
-          <span class="chip">${bi(d.timeChip)}</span>
+        ${roundel(num, `var(--d${num})`, dayPct(d) === 100, 'lg')}
+        <div>
+          <span class="kicker"><b>${bi(C.ui.board.day)} ${num} / 5 — ${bi(d.station)}</b></span>
+          <h1>${bi(d.title)}</h1>
+          <p class="tagline">${bi(d.tagline)}</p>
+          <span class="kicker">≈${d.minutes} MIN · ${bi(d.timeChip)}</span>
         </div>
       </div>
       <div data-slot="warmup"></div>
       <div data-slot="blocks"></div>
-      <div class="street-tip">🚦 ${bi(d.streetTip)}</div>
+      <div class="street-tip">${bi(d.streetTip, true)}</div>
       <div data-slot="street"></div>
-      <div class="block">
-        <div class="block-head"><span class="block-kind">📚 ${bi(C.ui.day.resourcesTitle)}</span></div>
-        <div class="res-grid">${d.resources.map((id) => resCard(C.resources.find((r) => r.id === id), num)).join('')}</div>
-      </div>
+      <div class="sect-head"><h2>${bi(C.ui.day.resourcesTitle)}</h2><span class="kicker">${d.resources.length} · ${d.resources.reduce((a, id) => a + C.resources.find((r) => r.id === id).minutes, 0)} MIN</span></div>
+      <div class="res-list">${d.resources.map((id) => resRow(C.resources.find((r) => r.id === id), num)).join('')}</div>
       <div data-slot="quiz"></div>
-      <div class="block">
-        <div class="block-head"><span class="block-kind">🚉 ${bi(C.ui.day.summaryTitle)}</span></div>
-        <div class="body">${bi(d.summary, true)}</div>
-      </div>
-      <div class="block" style="border-left: 4px solid var(--dc)">
-        <div class="block-head"><span class="block-kind">🎁 ${bi(C.ui.day.artifactTitle)}</span></div>
-        <div class="body">${bi(d.artifact, true)}</div>
+      <div class="sect-head"><h2>${bi(C.ui.day.summaryTitle)}</h2></div>
+      <div class="body" style="max-width:70ch">${bi(d.summary, true)}</div>
+      <div class="souvenir">
+        <span class="kicker"><b>${bi(C.ui.day.artifactTitle)}</b></span>
+        ${bi(d.artifact, true)}
       </div>
       <div class="day-nav">
         ${num > 1 ? `<button type="button" class="btn" data-nav-go="day${num - 1}">← ${bi(C.ui.day.prevDay)}</button>` : '<span></span>'}
         ${num < 5 ? `<button type="button" class="btn primary" data-nav-go="day${num + 1}">${bi(C.ui.day.nextDay)} →</button>`
-                  : `<button type="button" class="btn primary" data-nav-go="export">🎫 ${bi(C.ui.nav.export)} →</button>`}
+                  : `<button type="button" class="btn primary" data-nav-go="export">${bi(C.ui.nav.export)} →</button>`}
       </div>`;
 
     // warm-up quiz
     mountQuiz($('[data-slot="warmup"]', wrap), {
       questions: d.warmup, key: `${d.id}:warmup`, variant: 'mc',
-      title: C.ui.day.warmupTitle, hint: C.ui.day.warmupHint, icon: '☀️', dayNum: num,
+      title: C.ui.day.warmupTitle, hint: C.ui.day.warmupHint, dayNum: num,
     });
 
     // blocks
@@ -524,12 +567,14 @@
       const isLab = b.kind === 'lab';
       const checkId = `${d.id}:block:${b.id}`;
       const pressed = state.checks[checkId] ? 'true' : 'false';
+      const kind = isLab
+        ? `${t(C.ui.day.labLabel)}${b.optional ? ' · ' + t(C.ui.day.optional) : ''}`
+        : t(C.ui.day.conceptLabel);
       el.innerHTML = `
         <div class="block-head">
-          <span class="block-kind ${isLab ? 'lab' : ''}">${isLab ? '🛠 ' + bi(C.ui.day.labLabel) : '📖 ' + bi(C.ui.day.conceptLabel)}</span>
-          ${isLab && b.optional ? `<span class="block-kind optional">${bi(C.ui.day.optional)}</span>` : ''}
+          <span class="kicker"><b>${kind.toUpperCase()}</b></span>
           <h2>${bi(b.title)}</h2>
-          <span class="block-min">≈${b.minutes} ${bi(C.ui.day.minutesRead)}</span>
+          <span class="kicker">≈${b.minutes} MIN</span>
         </div>
         ${isLab && b.optional ? `<div class="opt-hint">${bi(C.ui.day.optionalHint)}</div>` : ''}
         <div data-dgs></div>
@@ -538,6 +583,7 @@
              <div class="done-when"><strong>${bi(C.ui.day.doneWhen)}</strong> ${bi(b.done)}</div>`
           : `<div class="body">${bi(b.body, true)}</div>`}
         <button type="button" class="mark-btn" data-mark="${checkId}" aria-pressed="${pressed}">
+          <span class="box">✓</span>
           <span data-mark-label>${state.checks[checkId] ? bi(C.ui.day.markedDone) : bi(C.ui.day.markDone)}</span>
         </button>`;
       blocksSlot.appendChild(el);
@@ -557,23 +603,22 @@
     if (num === 5) {
       const streetSlot = $('[data-slot="street"]', wrap);
       const intro = document.createElement('div');
-      intro.className = 'block';
-      intro.innerHTML = `<div class="block-head"><span class="block-kind lab">🚦 ${bi(C.ui.day.streetSmarts)}</span></div>
-        <div class="body">${bi(C.ui.street.intro, true)}</div>`;
+      intro.innerHTML = `<div class="sect-head"><h2>${bi(C.ui.day.streetSmarts)}</h2></div>
+        <div class="body" style="max-width:70ch">${bi(C.ui.street.intro, true)}</div>`;
       streetSlot.appendChild(intro);
       mountQuiz(streetSlot, {
         questions: C.streetQuiz, key: 'street', variant: 'street',
-        title: C.ui.day.streetSmarts, icon: '🚦', dayNum: 5,
+        title: C.ui.day.streetSmarts, dayNum: 5,
       });
     }
 
     // checkpoint quiz
     mountQuiz($('[data-slot="quiz"]', wrap), {
       questions: d.quiz, key: `${d.id}:checkpoint`, variant: 'mc',
-      title: C.ui.day.quizTitle, icon: '🎯', dayNum: num,
+      title: C.ui.day.quizTitle, dayNum: num,
     });
 
-    wireChecks(wrap, num);
+    wireDayChecks(wrap);
     $$('[data-nav-go]', wrap).forEach((b) => b.addEventListener('click', () => show(b.dataset.navGo)));
   }
 
@@ -581,7 +626,7 @@
   const TIER_COLORS = ['var(--d1)', 'var(--d3)', 'var(--d2)', 'var(--d4)', 'var(--d5)'];
   function renderGlossary(section) {
     section.innerHTML = `
-      <h1 class="view-title">📖 ${bi(C.ui.nav.glossary)}</h1>
+      <h1 class="view-title">${bi(C.ui.nav.glossary)}</h1>
       <p class="view-sub">${bi(C.ui.glossary.flipHint)}</p>
       <div class="g-controls">
         <input type="search" class="g-search" data-gsearch aria-label="Search glossary">
@@ -603,11 +648,11 @@
         (!q || g.term.en.toLowerCase().includes(q) || g.term.ja.includes(q) || g.def.en.toLowerCase().includes(q) || g.def.ja.includes(q)));
       grid.innerHTML = items.map((g) => `
         <div class="g-card" data-gid="${g.id}">
-          <button type="button" class="g-card-inner" style="--tc:${TIER_COLORS[g.tier - 1]};border:0;background:transparent;padding:0;text-align:left;width:100%">
+          <button type="button" class="g-card-inner" style="--tc:${TIER_COLORS[g.tier - 1]};--kc:${TIER_COLORS[g.tier - 1]};border:0;background:transparent;padding:0;text-align:left;width:100%">
             <span class="g-face front">
-              <span class="g-tier-tag">${bi(C.ui.glossary.tiers[g.tier - 1])}</span>
+              <span class="kicker"><b>${bi(C.ui.glossary.tiers[g.tier - 1])}</b></span>
               <span class="g-term">${bi(g.term)}</span>
-              <span class="g-hint">${bi(C.ui.glossary.flipHint)}</span>
+              <span class="g-hint kicker">${bi(C.ui.glossary.flipHint)}</span>
             </span>
             <span class="g-face back">
               <span class="g-term" style="font-size:0.9rem">${bi(g.term)}</span>
@@ -632,35 +677,30 @@
   /* ── resources view ───────────────────────────────────────────── */
   function renderResources(section) {
     section.innerHTML = `
-      <h1 class="view-title">🔗 ${bi(C.ui.nav.resources)}</h1>
+      <h1 class="view-title">${bi(C.ui.nav.resources)}</h1>
       <p class="view-sub">${bi(C.ui.resources.intro)}</p>
       ${C.days.map((d) => `
-        <h2 style="margin:22px 0 10px;font-size:1.1rem">
-          <span style="color:var(--d${d.num})">●</span> ${bi(C.ui.board.day)} ${d.num} — ${bi(d.title)}
-        </h2>
-        <div class="res-grid">${C.resources.filter((r) => r.day === d.num).map((r) => resCard(r, d.num)).join('')}</div>`).join('')}
-      <h2 style="margin:26px 0 10px;font-size:1.1rem">🧗 ${bi(C.ui.levelup.title)}</h2>
-      <div class="res-grid">${C.resources.filter((r) => r.track === 'levelup').map((r) => resCard(r, null)).join('')}</div>`;
-    wireChecks(section, null);
-    // day-scoped checkboxes still update their day
-    $$('input[data-check]', section).forEach((cb) => cb.addEventListener('change', () => {
-      const m = cb.dataset.check.match(/^day(\d)/);
-      if (m) setCheck(cb.dataset.check, cb.checked, Number(m[1]));
-    }));
+        <div class="sect-head" style="--dc:var(--d${d.num});--kc:var(--d${d.num})">
+          <h2>${bi(C.ui.board.day)} ${d.num} — ${bi(d.title)}</h2>
+        </div>
+        <div class="res-list">${C.resources.filter((r) => r.day === d.num).map((r) => resRow(r, d.num)).join('')}</div>`).join('')}
+      <div class="sect-head" style="--kc:var(--d4)"><h2>${bi(C.ui.levelup.title)}</h2></div>
+      <div class="res-list">${C.resources.filter((r) => r.track === 'levelup').map((r) => resRow(r, null)).join('')}</div>`;
+    wireDayChecks(section);
   }
 
   /* ── gates view ───────────────────────────────────────────────── */
   function renderGates(section) {
     section.innerHTML = `
-      <h1 class="view-title">🎖 ${bi(C.ui.nav.gates)}</h1>
+      <h1 class="view-title">${bi(C.ui.nav.gates)}</h1>
       <p class="view-sub">${bi(C.ui.gates.intro)}</p>
       ${C.gates.map((g) => {
         const done = g.items.filter((it) => state.checks[`gate:${it.id}`]).length;
         return `<div class="gate ${done === g.items.length ? 'complete' : ''}" data-gate="${g.id}">
           <div class="gate-head">
-            <span class="gate-badge">${g.badge}</span>
-            <h2>Gate ${g.num}: ${bi(g.title)}</h2>
-            <span class="progress-pill">${done}/${g.items.length} ${bi(C.ui.gates.progress)}</span>
+            <span class="gate-num">${done === g.items.length ? '✓' : g.num}</span>
+            <h2>Gate ${g.num} — ${bi(g.title)}</h2>
+            <span class="kicker" data-gate-pill>${done}/${g.items.length} ${bi(C.ui.gates.progress)}</span>
           </div>
           <p class="gate-desc">${bi(g.desc)}</p>
           <ul class="gate-items">
@@ -676,10 +716,11 @@
       const g = C.gates.find((x) => x.id === cb.dataset.gateid);
       const gateEl = $(`[data-gate="${g.id}"]`, section);
       const done = g.items.filter((it) => state.checks[`gate:${it.id}`]).length;
-      $('.progress-pill', gateEl).textContent = `${done}/${g.items.length} ${t(C.ui.gates.progress)}`;
+      $('[data-gate-pill]', gateEl).textContent = `${done}/${g.items.length} ${t(C.ui.gates.progress)}`;
       const complete = done === g.items.length;
       const wasComplete = gateEl.classList.contains('complete');
       gateEl.classList.toggle('complete', complete);
+      $('.gate-num', gateEl).textContent = complete ? '✓' : g.num;
       if (complete && !wasComplete) { confetti(); toast(C.ui.celebrate.dayDone); }
     }));
   }
@@ -687,12 +728,12 @@
   /* ── level-up view ────────────────────────────────────────────── */
   function renderLevelup(section) {
     section.innerHTML = `
-      <h1 class="view-title">🧗 ${bi(C.ui.levelup.title)}</h1>
+      <h1 class="view-title">${bi(C.ui.levelup.title)}</h1>
       <div class="lu-intro">
         <div>${bi(C.ui.levelup.intro, true)}</div>
-        <div class="hint">💡 ${bi(C.ui.levelup.unlockHint)}</div>
+        <div class="hint">${bi(C.ui.levelup.unlockHint)}</div>
       </div>
-      <div class="res-grid">${C.resources.filter((r) => r.track === 'levelup').map((r) => resCard(r, null)).join('')}</div>`;
+      <div class="res-list">${C.resources.filter((r) => r.track === 'levelup').map((r) => resRow(r, null)).join('')}</div>`;
   }
 
   /* ── export view ──────────────────────────────────────────────── */
@@ -725,11 +766,11 @@
   }
   function renderExport(section) {
     section.innerHTML = `
-      <h1 class="view-title">🎫 ${bi(C.ui.exportView.title)}</h1>
+      <h1 class="view-title">${bi(C.ui.exportView.title)}</h1>
       <p class="view-sub">${bi(C.ui.exportView.intro)}</p>
       <div class="export-card">
         <div style="display:flex;align-items:center;gap:14px">
-          ${ring(overallPct(), 64, 'var(--accent)', true)}
+          ${ring(overallPct(), 58, 'var(--accent)', true)}
           <strong>${bi(C.ui.exportView.overall)}</strong>
         </div>
         <div class="name-row">
@@ -737,8 +778,8 @@
           <input type="text" id="pp-name" value="${state.name.replace(/"/g, '&quot;')}">
         </div>
         <pre class="export-pre" data-preview></pre>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <button type="button" class="btn primary" data-copy>📋 ${bi(C.ui.exportView.copy)}</button>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="btn primary" data-copy>${bi(C.ui.exportView.copy)}</button>
           <span class="copy-ok" data-copyok hidden>✓ ${bi(C.ui.exportView.copied)}</span>
         </div>
         <div class="export-fallback" data-fallback hidden>
@@ -778,66 +819,6 @@
       ta.select();
     });
     paint();
-  }
-
-  /* ── hero particles ───────────────────────────────────────────── */
-  let particlesStarted = false;
-  function initParticles() {
-    if (reduceMotion) return;
-    const canvas = document.getElementById('particles');
-    if (!canvas) return;
-    particlesStarted = true;
-    const ctx = canvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let w = 0, h = 0, parts = [];
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      w = rect.width; h = rect.height;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.min(80, Math.floor(w / 14));
-      parts = Array.from({ length: n }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
-        r: Math.random() * 2 + 1.1,
-      }));
-    }
-    resize();
-    window.addEventListener('resize', resize);
-    const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2E5BE6';
-    function frame() {
-      if (!document.getElementById('particles')) return; // view re-rendered away
-      if (!document.hidden) {
-        const col = accent();
-        ctx.clearRect(0, 0, w, h);
-        for (const p of parts) {
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > w) p.vx *= -1;
-          if (p.y < 0 || p.y > h) p.vy *= -1;
-          ctx.globalAlpha = 0.5;
-          ctx.fillStyle = col;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.globalAlpha = 0.14;
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1;
-        for (let i = 0; i < parts.length; i++) {
-          for (let j = i + 1; j < parts.length; j++) {
-            const dx = parts[i].x - parts[j].x, dy = parts[i].y - parts[j].y;
-            const dist = dx * dx + dy * dy;
-            if (dist < 110 * 110) {
-              ctx.beginPath();
-              ctx.moveTo(parts[i].x, parts[i].y);
-              ctx.lineTo(parts[j].x, parts[j].y);
-              ctx.stroke();
-            }
-          }
-        }
-        ctx.globalAlpha = 1;
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
   }
 
   /* ── boot ─────────────────────────────────────────────────────── */

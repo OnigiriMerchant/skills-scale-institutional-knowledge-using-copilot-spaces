@@ -35,6 +35,16 @@ export const ui = {
     review: { en: 'Review', ja: '復習する' },
     continue: { en: 'Continue', ja: '続きから' },
     done: { en: 'Arrived', ja: '到着済み' },
+    statusNew: { en: 'Now boarding', ja: 'まもなく発車' },
+    statusEnRoute: { en: 'En route', ja: '乗車中' },
+    statusDone: { en: 'Arrived', ja: '到着' },
+    colStation: { en: 'Station', ja: '駅' },
+    colTime: { en: 'Time', ja: '所要' },
+    colStatus: { en: 'Status', ja: '状況' },
+  },
+  sign: {
+    prevStation: { en: 'Start', ja: 'スタート' },
+    nextStation: { en: 'Hackathon', ja: 'ハッカソン' },
   },
 
   day: {

@@ -3,27 +3,21 @@
   <div id="storage-banner" class="banner" hidden></div>
 
   <header class="topbar">
-    <div class="topbar-inner">
+    <div class="topbar-row1">
       <div class="brand">
-        <svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="AI Onboarding Express logo">
-          <rect x="5" y="3" width="24" height="24" rx="8" fill="var(--accent)"/>
-          <rect x="9" y="8" width="7" height="6" rx="2" fill="var(--accent-ink)"/>
-          <rect x="18" y="8" width="7" height="6" rx="2" fill="var(--accent-ink)"/>
-          <rect x="9" y="17" width="16" height="3" rx="1.5" fill="var(--accent-ink)" opacity="0.7"/>
-          <circle cx="11" cy="29" r="2.6" fill="var(--accent)"/>
-          <circle cx="23" cy="29" r="2.6" fill="var(--accent)"/>
-        </svg>
-        <div>
-          <span class="en">AI Onboarding Express</span><span class="ja" lang="ja">AIオンボーディング特急</span>
-          <span class="sub"><span class="en">5-day pre-read · Roche Japan</span><span class="ja" lang="ja">5日間の事前学習 · ロシュ・ジャパン</span></span>
+        <span class="mark" aria-hidden="true"></span>
+        <span class="name"><span class="en">AI Onboarding Express</span><span class="ja" lang="ja">AIオンボーディング特急</span></span>
+        <span class="kicker"><span class="en">Roche Japan · 5-day pre-read</span><span class="ja" lang="ja">ロシュ・ジャパン · 5日間の事前学習</span></span>
+      </div>
+      <div class="topbar-meta">
+        <span class="overall-pct" id="overall-pct"></span>
+        <div class="lang-switch" role="group" aria-label="Language / 言語">
+          <button type="button" id="lang-en" aria-pressed="true">EN</button>
+          <button type="button" id="lang-ja" aria-pressed="false" lang="ja">日本語</button>
         </div>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language / 言語">
-        <button type="button" id="lang-en" aria-pressed="true">EN</button>
-        <button type="button" id="lang-ja" aria-pressed="false" lang="ja">日本語</button>
-      </div>
     </div>
-    <nav class="tabs" id="nav-tabs" aria-label="Sections"></nav>
+    <nav class="topbar-row2" id="nav-tabs" aria-label="Sections"></nav>
   </header>
 
   <main>
@@ -40,7 +34,7 @@
     <div class="inner">
       <div><span class="en">A self-learning pre-read for the Roche Japan citizen developer workshop. Company policies, licenses, and compliance are covered by your facilitators during the workshop itself.</span><span class="ja" lang="ja">ロシュ・ジャパン シチズンデベロッパー・ワークショップの事前学習用教材です。社内ポリシー・ライセンス・コンプライアンスについては、ワークショップ本編でファシリテーターがご案内します。</span></div>
       <div><span class="en">Prefer paper? A printable guide lives in the repository (onboarding/guide/).</span><span class="ja" lang="ja">紙で読みたい方へ：印刷用ガイドがリポジトリ（onboarding/guide/）にあります。</span></div>
-      <div id="version-stamp"></div>
+      <div class="kicker" id="version-stamp"></div>
     </div>
   </footer>
 
@@ -52,39 +46,36 @@
 
     <!-- The agent loop -->
     <figure class="diagram" id="dg-loop">
-      <svg viewBox="0 0 660 250" role="img" aria-label="The agent loop: gather context, take action, verify results, repeated until done — you can interrupt at any time." style="min-width:520px">
+      <svg viewBox="0 0 660 240" role="img" aria-label="The agent loop: gather context, take action, verify results, repeated until done — you can interrupt at any time." style="min-width:520px">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
           </marker>
         </defs>
         <g class="loop-node" data-phase="0">
-          <circle cx="115" cy="95" r="52" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="3"/>
-          <text x="115" y="82" text-anchor="middle" font-size="24">🔍</text>
-          <text x="115" y="104" text-anchor="middle" font-size="13" fill="var(--ink)"><tspan class="en">Gather</tspan><tspan class="ja" lang="ja">情報収集</tspan></text>
-          <text x="115" y="120" text-anchor="middle" font-size="10" fill="var(--ink-2)"><tspan class="en">context</tspan><tspan class="ja" lang="ja">コンテキスト</tspan></text>
+          <circle cx="115" cy="92" r="50" fill="var(--surface)" stroke="var(--d3)" stroke-width="4"/>
+          <text x="115" y="86" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)"><tspan class="en">Gather</tspan><tspan class="ja" lang="ja">情報収集</tspan></text>
+          <text x="115" y="106" text-anchor="middle" font-size="10.5" fill="var(--ink-2)"><tspan class="en">context</tspan><tspan class="ja" lang="ja">コンテキスト</tspan></text>
         </g>
         <g class="loop-node" data-phase="1">
-          <circle cx="330" cy="95" r="52" fill="var(--d2-soft)" stroke="var(--d2)" stroke-width="3"/>
-          <text x="330" y="82" text-anchor="middle" font-size="24">⚡</text>
-          <text x="330" y="104" text-anchor="middle" font-size="13" fill="var(--ink)"><tspan class="en">Act</tspan><tspan class="ja" lang="ja">行動</tspan></text>
-          <text x="330" y="120" text-anchor="middle" font-size="10" fill="var(--ink-2)"><tspan class="en">edit · run · search</tspan><tspan class="ja" lang="ja">編集・実行・検索</tspan></text>
+          <circle cx="330" cy="92" r="50" fill="var(--surface)" stroke="var(--d2)" stroke-width="4"/>
+          <text x="330" y="86" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)"><tspan class="en">Act</tspan><tspan class="ja" lang="ja">行動</tspan></text>
+          <text x="330" y="106" text-anchor="middle" font-size="10.5" fill="var(--ink-2)"><tspan class="en">edit · run · search</tspan><tspan class="ja" lang="ja">編集・実行・検索</tspan></text>
         </g>
         <g class="loop-node" data-phase="2">
-          <circle cx="545" cy="95" r="52" fill="var(--d1-soft)" stroke="var(--d1)" stroke-width="3"/>
-          <text x="545" y="82" text-anchor="middle" font-size="24">✅</text>
-          <text x="545" y="104" text-anchor="middle" font-size="13" fill="var(--ink)"><tspan class="en">Verify</tspan><tspan class="ja" lang="ja">検証</tspan></text>
-          <text x="545" y="120" text-anchor="middle" font-size="10" fill="var(--ink-2)"><tspan class="en">results</tspan><tspan class="ja" lang="ja">結果</tspan></text>
+          <circle cx="545" cy="92" r="50" fill="var(--surface)" stroke="var(--d1)" stroke-width="4"/>
+          <text x="545" y="86" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)"><tspan class="en">Verify</tspan><tspan class="ja" lang="ja">検証</tspan></text>
+          <text x="545" y="106" text-anchor="middle" font-size="10.5" fill="var(--ink-2)"><tspan class="en">results</tspan><tspan class="ja" lang="ja">結果</tspan></text>
         </g>
-        <g stroke="currentColor" stroke-width="2.5" fill="none">
-          <line x1="171" y1="95" x2="272" y2="95" marker-end="url(#arr)"/>
-          <line x1="386" y1="95" x2="487" y2="95" marker-end="url(#arr)"/>
-          <path d="M 545 152 C 545 215, 115 215, 118 155" marker-end="url(#arr)"/>
+        <g stroke="currentColor" stroke-width="2" fill="none">
+          <line x1="169" y1="92" x2="274" y2="92" marker-end="url(#arr)"/>
+          <line x1="384" y1="92" x2="489" y2="92" marker-end="url(#arr)"/>
+          <path d="M 545 146 C 545 208, 115 208, 117 149" marker-end="url(#arr)"/>
         </g>
-        <text x="330" y="225" text-anchor="middle" font-size="11.5" fill="var(--ink-2)"><tspan class="en">repeat until done — you can interrupt at any point (Esc)</tspan><tspan class="ja" lang="ja">完了まで繰り返し — いつでも割り込めます（Esc）</tspan></text>
+        <text x="330" y="228" text-anchor="middle" font-size="11.5" fill="var(--ink-2)"><tspan class="en">repeat until done — you can interrupt at any point (Esc)</tspan><tspan class="ja" lang="ja">完了まで繰り返し — いつでも割り込めます（Esc）</tspan></text>
       </svg>
       <div class="controls">
-        <button type="button" class="btn small" data-loop-step><span class="en">Step through the loop ▸</span><span class="ja" lang="ja">ループを1歩進める ▸</span></button>
+        <button type="button" class="btn small" data-loop-step><span class="en">Step through the loop</span><span class="ja" lang="ja">ループを1歩進める</span> →</button>
       </div>
       <div class="caption-live" data-loop-caption aria-live="polite"></div>
       <figcaption><span class="en">The heartbeat of every agent. Each pass through the loop uses what it just learned.</span><span class="ja" lang="ja">すべてのエージェントの心臓部。ループを回るたびに、直前の学びを次に活かします。</span></figcaption>
@@ -94,10 +85,10 @@
     <figure class="diagram" id="dg-modes">
       <div class="rail" aria-hidden="true"></div>
       <div class="rail-stops" role="group" aria-label="Permission modes — from most careful to most autonomous">
-        <button type="button" class="rail-stop" data-mode="0" aria-pressed="true">🗺 <span class="en">Plan only</span><span class="ja" lang="ja">計画のみ</span></button>
-        <button type="button" class="rail-stop" data-mode="1" aria-pressed="false">✋ <span class="en">Ask each time</span><span class="ja" lang="ja">毎回確認</span></button>
-        <button type="button" class="rail-stop" data-mode="2" aria-pressed="false">✍ <span class="en">Auto-accept edits</span><span class="ja" lang="ja">編集は自動承認</span></button>
-        <button type="button" class="rail-stop" data-mode="3" aria-pressed="false">⚡ <span class="en">Full auto</span><span class="ja" lang="ja">フルオート</span></button>
+        <button type="button" class="rail-stop" data-mode="0" aria-pressed="true"><span class="en">Plan only</span><span class="ja" lang="ja">計画のみ</span></button>
+        <button type="button" class="rail-stop" data-mode="1" aria-pressed="false"><span class="en">Ask each time</span><span class="ja" lang="ja">毎回確認</span></button>
+        <button type="button" class="rail-stop" data-mode="2" aria-pressed="false"><span class="en">Auto-accept edits</span><span class="ja" lang="ja">編集は自動承認</span></button>
+        <button type="button" class="rail-stop" data-mode="3" aria-pressed="false"><span class="en">Full auto</span><span class="ja" lang="ja">フルオート</span></button>
       </div>
       <div class="rail-desc" data-mode-desc="0"><span class="en"><strong>Plan only:</strong> the agent may read everything but change nothing. It proposes a plan; work starts only after you approve. Perfect while you’re learning — and for anything important.</span><span class="ja" lang="ja"><strong>計画のみ：</strong>エージェントは何でも読めますが、何も変更できません。計画を提案し、あなたが承認して初めて作業開始。学習中や重要な作業に最適です。</span></div>
       <div class="rail-desc" data-mode-desc="1" hidden><span class="en"><strong>Ask each time:</strong> the default. Every consequential action — editing a file, running a command — pauses for your yes/no. You see everything before it happens.</span><span class="ja" lang="ja"><strong>毎回確認：</strong>標準設定。ファイル編集やコマンド実行など重要な操作のたびに、あなたのYes/Noを待ちます。実行前にすべて確認できます。</span></div>
@@ -113,7 +104,7 @@
         <span class="k"><span class="sw" style="background:var(--d3)"></span><span class="en">your messages</span><span class="ja" lang="ja">あなたのメッセージ</span></span>
         <span class="k"><span class="sw" style="background:var(--d2)"></span><span class="en">files it read</span><span class="ja" lang="ja">読み込んだファイル</span></span>
         <span class="k"><span class="sw" style="background:var(--d4)"></span><span class="en">its replies</span><span class="ja" lang="ja">AIの返答</span></span>
-        <span class="k"><span class="sw" style="background:var(--d1)"></span><span class="en">📌 CLAUDE.md (always reloaded)</span><span class="ja" lang="ja">📌 CLAUDE.md（毎回再読込）</span></span>
+        <span class="k"><span class="sw" style="background:var(--d1)"></span><span class="en">CLAUDE.md — the sticky note, always reloaded</span><span class="ja" lang="ja">CLAUDE.md — 付箋、毎回再読込</span></span>
       </div>
       <input type="range" class="ctx-slider" data-ctx-slider min="10" max="100" value="25" aria-label="Simulate how full the context window is">
       <div class="caption-live" data-ctx-caption aria-live="polite"></div>
@@ -124,7 +115,7 @@
     <figure class="diagram" id="dg-tools" style="background:transparent;border:none;padding:0">
       <div class="tools-grid">
         <div class="tool-card copilot">
-          <h3>🟦 GitHub Copilot</h3>
+          <h3>GitHub Copilot</h3>
           <ul>
             <li><span class="en"><strong>Lives in:</strong> VS Code &amp; github.com</span><span class="ja" lang="ja"><strong>住まい：</strong>VS Codeとgithub.com</span></li>
             <li><span class="en"><strong>Feels like:</strong> a helpful pair at your elbow</span><span class="ja" lang="ja"><strong>感覚：</strong>隣に座る頼れる相棒</span></li>
@@ -135,7 +126,7 @@
           </ul>
         </div>
         <div class="tool-card claude">
-          <h3>🟧 Claude Code</h3>
+          <h3>Claude Code</h3>
           <ul>
             <li><span class="en"><strong>Lives in:</strong> the terminal (+ VS Code, web, desktop)</span><span class="ja" lang="ja"><strong>住まい：</strong>ターミナル（＋VS Code・Web・デスクトップ）</span></li>
             <li><span class="en"><strong>Feels like:</strong> a capable colleague you brief</span><span class="ja" lang="ja"><strong>感覚：</strong>ブリーフィングを渡せる有能な同僚</span></li>
@@ -156,26 +147,22 @@
         <g class="mcp-spoke"><line x1="330" y1="130" x2="120" y2="208" stroke="var(--d2)" stroke-width="2.5"/></g>
         <g class="mcp-spoke"><line x1="330" y1="130" x2="540" y2="52" stroke="var(--d4)" stroke-width="2.5"/></g>
         <g class="mcp-spoke"><line x1="330" y1="130" x2="540" y2="208" stroke="var(--d5)" stroke-width="2.5"/></g>
-        <rect x="60" y="24" width="120" height="56" rx="12" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="2"/>
-        <text x="120" y="48" text-anchor="middle" font-size="16">📅</text>
-        <text x="120" y="68" text-anchor="middle" font-size="11.5" fill="var(--ink)"><tspan class="en">Calendar</tspan><tspan class="ja" lang="ja">カレンダー</tspan></text>
-        <rect x="60" y="180" width="120" height="56" rx="12" fill="var(--d2-soft)" stroke="var(--d2)" stroke-width="2"/>
-        <text x="120" y="204" text-anchor="middle" font-size="16">📚</text>
-        <text x="120" y="224" text-anchor="middle" font-size="11.5" fill="var(--ink)"><tspan class="en">Wiki / Notion</tspan><tspan class="ja" lang="ja">Wiki／Notion</tspan></text>
-        <rect x="480" y="24" width="120" height="56" rx="12" fill="var(--d4-soft)" stroke="var(--d4)" stroke-width="2"/>
-        <text x="540" y="48" text-anchor="middle" font-size="16">🗂</text>
-        <text x="540" y="68" text-anchor="middle" font-size="11.5" fill="var(--ink)">GitHub</text>
-        <rect x="480" y="180" width="120" height="56" rx="12" fill="var(--d5-soft)" stroke="var(--d5)" stroke-width="2"/>
-        <text x="540" y="204" text-anchor="middle" font-size="16">🗄</text>
-        <text x="540" y="224" text-anchor="middle" font-size="11.5" fill="var(--ink)"><tspan class="en">Database</tspan><tspan class="ja" lang="ja">データベース</tspan></text>
-        <circle cx="330" cy="130" r="46" fill="var(--accent)" />
-        <text x="330" y="124" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--accent-ink)">MCP</text>
-        <text x="330" y="142" text-anchor="middle" font-size="9.5" fill="var(--accent-ink)"><tspan class="en">USB-C for AI</tspan><tspan class="ja" lang="ja">AIのUSB-C</tspan></text>
-        <rect x="255" y="212" width="150" height="40" rx="12" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
-        <text x="330" y="237" text-anchor="middle" font-size="12.5" fill="var(--ink)">🤖 <tspan class="en">Your agent</tspan><tspan class="ja" lang="ja">あなたのエージェント</tspan></text>
-        <line x1="330" y1="212" x2="330" y2="178" stroke="currentColor" stroke-width="2.5"/>
+        <rect x="60" y="28" width="120" height="48" rx="6" fill="var(--surface)" stroke="var(--d3)" stroke-width="2.5"/>
+        <text x="120" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)"><tspan class="en">Calendar</tspan><tspan class="ja" lang="ja">カレンダー</tspan></text>
+        <rect x="60" y="184" width="120" height="48" rx="6" fill="var(--surface)" stroke="var(--d2)" stroke-width="2.5"/>
+        <text x="120" y="213" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)"><tspan class="en">Wiki / Notion</tspan><tspan class="ja" lang="ja">Wiki／Notion</tspan></text>
+        <rect x="480" y="28" width="120" height="48" rx="6" fill="var(--surface)" stroke="var(--d4)" stroke-width="2.5"/>
+        <text x="540" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">GitHub</text>
+        <rect x="480" y="184" width="120" height="48" rx="6" fill="var(--surface)" stroke="var(--d5)" stroke-width="2.5"/>
+        <text x="540" y="213" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)"><tspan class="en">Database</tspan><tspan class="ja" lang="ja">データベース</tspan></text>
+        <circle cx="330" cy="130" r="44" fill="var(--accent)"/>
+        <text x="330" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent-ink)">MCP</text>
+        <text x="330" y="144" text-anchor="middle" font-size="9.5" fill="var(--accent-ink)"><tspan class="en">USB-C for AI</tspan><tspan class="ja" lang="ja">AIのUSB-C</tspan></text>
+        <rect x="258" y="210" width="144" height="38" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+        <text x="330" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)"><tspan class="en">Your agent</tspan><tspan class="ja" lang="ja">あなたのエージェント</tspan></text>
+        <line x1="330" y1="210" x2="330" y2="176" stroke="currentColor" stroke-width="2.5"/>
       </svg>
-      <div style="text-align:center"><span class="mcp-trust">⚠️ <span class="en">Only plug in servers you trust</span><span class="ja" lang="ja">信頼できるサーバーだけを接続</span></span></div>
+      <div><span class="mcp-trust"><span class="en">Only plug in servers you trust — same rule as a found USB stick.</span><span class="ja" lang="ja">信頼できるサーバーだけを接続——拾ったUSBメモリと同じルールです。</span></span></div>
       <figcaption><span class="en">One standard port; each MCP server is a device. Same permission system you already know.</span><span class="ja" lang="ja">標準ポートは1つ、MCPサーバーがデバイス。権限の仕組みはおなじみのものと同じです。</span></figcaption>
     </figure>
 

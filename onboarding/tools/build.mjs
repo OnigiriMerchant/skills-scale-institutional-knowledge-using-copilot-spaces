@@ -77,7 +77,7 @@ const bodyHtml = read('src/body.html');
 const appJs = read('src/app.js');
 
 const title = '<title>AI Onboarding Express</title>';
-const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Zen+Maru+Gothic:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap">';
+const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">';
 const contentScript = `<script>window.CONTENT = ${JSON.stringify(CONTENT)};</script>`;
 
 // Wrapperless variant for the Claude Artifact (title near the top).
