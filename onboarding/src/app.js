@@ -450,7 +450,7 @@
         <div class="ekimeihyo">
           <div class="plate">
             <h1>${bi(C.ui.appTitle)}</h1>
-            <div class="romaji">AI Onboarding Express</div>
+            <div class="romaji"><span class="en" lang="ja">${C.ui.appTitle.ja}</span><span class="ja">AI ONBOARDING EXPRESS</span></div>
           </div>
           <div class="band">
             <span class="tick">← ${bi(C.ui.sign.prevStation)}</span>
@@ -501,10 +501,10 @@
       const map = $('.linemap', section);
       const dot = $('[data-train]', section);
       const place = () => {
-        const w = map.getBoundingClientRect().width;
-        dot.style.setProperty('--ride-x', (w * 0.9 - 30) + 'px');
-        dot.style.left = (w * 0.05) + 'px';
-        dot.style.top = (map.getBoundingClientRect().height * 0.38) + 'px';
+        const rect = map.getBoundingClientRect();
+        dot.style.setProperty('--ride-x', (rect.width * 0.86) + 'px');
+        dot.style.left = (rect.width * 0.05) + 'px';
+        dot.style.top = (rect.height * 0.27) + 'px'; // rides just above the track
       };
       place();
       dot.classList.add('go');
