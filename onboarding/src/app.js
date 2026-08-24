@@ -782,6 +782,14 @@
           <button type="button" class="btn primary" data-copy>${bi(C.ui.exportView.copy)}</button>
           <span class="copy-ok" data-copyok hidden>✓ ${bi(C.ui.exportView.copied)}</span>
         </div>
+        <div data-submit-zone hidden style="margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline)">
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="btn" data-submit>${bi(C.ui.exportView.submit)}</button>
+            <span class="copy-ok" data-submitok hidden>✓ ${bi(C.ui.exportView.submitted)}</span>
+            <span data-submiterr hidden style="color:var(--bad);font-size:0.88rem">${bi(C.ui.exportView.submitFailed)}</span>
+          </div>
+          <p class="opt-hint" style="margin-top:8px">${bi(C.ui.exportView.submitHint)}</p>
+        </div>
         <div class="export-fallback" data-fallback hidden>
           <p>${bi(C.ui.exportView.copyFallback)}</p>
           <textarea readonly></textarea>
@@ -818,6 +826,28 @@
       ta.focus();
       ta.select();
     });
+    // "Submit to facilitator" appears only when served by Google Apps Script
+    // (the internal Roche deployment); google.script.run exists only there.
+    const gs = window.google && window.google.script && window.google.script.run;
+    if (gs) {
+      const zone = $('[data-submit-zone]', section);
+      zone.hidden = false;
+      const btn = $('[data-submit]', section);
+      btn.addEventListener('click', () => {
+        btn.disabled = true;
+        $('[data-submiterr]', section).hidden = true;
+        window.google.script.run
+          .withSuccessHandler(() => {
+            $('[data-submitok]', section).hidden = false;
+            btn.disabled = false;
+          })
+          .withFailureHandler(() => {
+            $('[data-submiterr]', section).hidden = false;
+            btn.disabled = false;
+          })
+          .submitPassport(exportText());
+      });
+    }
     paint();
   }
 

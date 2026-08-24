@@ -167,6 +167,16 @@ export const ui = {
     namePlaceholder: { en: 'e.g. Hanako Yamada', ja: '例：山田 花子' },
     copy: { en: 'Copy summary', ja: 'サマリーをコピー' },
     copied: { en: 'Copied to clipboard!', ja: 'クリップボードにコピーしました！' },
+    submit: { en: 'Submit to facilitator', ja: 'ファシリテーターに送信' },
+    submitted: { en: 'Submitted — thank you!', ja: '送信しました — ありがとうございます！' },
+    submitFailed: {
+      en: 'Could not submit — please use “Copy summary” and send it by chat or email instead.',
+      ja: '送信できませんでした。「サマリーをコピー」でコピーして、チャットかメールで送ってください。',
+    },
+    submitHint: {
+      en: 'Sends your summary above to the facilitator’s collection sheet. Nothing is sent until you press it.',
+      ja: '上のサマリーをファシリテーターの集計シートに送信します。ボタンを押すまで何も送信されません。',
+    },
     copyFallback: {
       en: 'Select the text below and press Ctrl+C (Cmd+C on Mac).',
       ja: '下のテキストを選択して Ctrl+C（Macは Cmd+C）でコピーしてください。',
