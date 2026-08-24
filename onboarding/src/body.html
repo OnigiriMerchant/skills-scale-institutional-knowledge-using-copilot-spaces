@@ -1,0 +1,183 @@
+<div id="app" data-lang="en">
+
+  <div id="storage-banner" class="banner" hidden></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="AI Onboarding Express logo">
+          <rect x="5" y="3" width="24" height="24" rx="8" fill="var(--accent)"/>
+          <rect x="9" y="8" width="7" height="6" rx="2" fill="var(--accent-ink)"/>
+          <rect x="18" y="8" width="7" height="6" rx="2" fill="var(--accent-ink)"/>
+          <rect x="9" y="17" width="16" height="3" rx="1.5" fill="var(--accent-ink)" opacity="0.7"/>
+          <circle cx="11" cy="29" r="2.6" fill="var(--accent)"/>
+          <circle cx="23" cy="29" r="2.6" fill="var(--accent)"/>
+        </svg>
+        <div>
+          <span class="en">AI Onboarding Express</span><span class="ja" lang="ja">AIオンボーディング特急</span>
+          <span class="sub"><span class="en">5-day pre-read · Roche Japan</span><span class="ja" lang="ja">5日間の事前学習 · ロシュ・ジャパン</span></span>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language / 言語">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-ja" aria-pressed="false" lang="ja">日本語</button>
+      </div>
+    </div>
+    <nav class="tabs" id="nav-tabs" aria-label="Sections"></nav>
+  </header>
+
+  <main>
+    <section data-view="home" class="active" aria-label="Home"></section>
+    <section data-view="day" aria-label="Day"></section>
+    <section data-view="glossary" aria-label="Glossary"></section>
+    <section data-view="resources" aria-label="Resources"></section>
+    <section data-view="gates" aria-label="Checklist"></section>
+    <section data-view="levelup" aria-label="Level-Up"></section>
+    <section data-view="export" aria-label="My Progress"></section>
+  </main>
+
+  <footer class="site">
+    <div class="inner">
+      <div><span class="en">A self-learning pre-read for the Roche Japan citizen developer workshop. Company policies, licenses, and compliance are covered by your facilitators during the workshop itself.</span><span class="ja" lang="ja">ロシュ・ジャパン シチズンデベロッパー・ワークショップの事前学習用教材です。社内ポリシー・ライセンス・コンプライアンスについては、ワークショップ本編でファシリテーターがご案内します。</span></div>
+      <div><span class="en">Prefer paper? A printable guide lives in the repository (onboarding/guide/).</span><span class="ja" lang="ja">紙で読みたい方へ：印刷用ガイドがリポジトリ（onboarding/guide/）にあります。</span></div>
+      <div id="version-stamp"></div>
+    </div>
+  </footer>
+
+  <canvas id="celebration-canvas" width="0" height="0" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- ── Diagram definitions (cloned into day views by app.js) ────── -->
+  <div id="diagram-defs" hidden>
+
+    <!-- The agent loop -->
+    <figure class="diagram" id="dg-loop">
+      <svg viewBox="0 0 660 250" role="img" aria-label="The agent loop: gather context, take action, verify results, repeated until done — you can interrupt at any time." style="min-width:520px">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g class="loop-node" data-phase="0">
+          <circle cx="115" cy="95" r="52" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="3"/>
+          <text x="115" y="82" text-anchor="middle" font-size="24">🔍</text>
+          <text x="115" y="104" text-anchor="middle" font-size="13" fill="var(--ink)"><tspan class="en">Gather</tspan><tspan class="ja" lang="ja">情報収集</tspan></text>
+          <text x="115" y="120" text-anchor="middle" font-size="10" fill="var(--ink-2)"><tspan class="en">context</tspan><tspan class="ja" lang="ja">コンテキスト</tspan></text>
+        </g>
+        <g class="loop-node" data-phase="1">
+          <circle cx="330" cy="95" r="52" fill="var(--d2-soft)" stroke="var(--d2)" stroke-width="3"/>
+          <text x="330" y="82" text-anchor="middle" font-size="24">⚡</text>
+          <text x="330" y="104" text-anchor="middle" font-size="13" fill="var(--ink)"><tspan class="en">Act</tspan><tspan class="ja" lang="ja">行動</tspan></text>
+          <text x="330" y="120" text-anchor="middle" font-size="10" fill="var(--ink-2)"><tspan class="en">edit · run · search</tspan><tspan class="ja" lang="ja">編集・実行・検索</tspan></text>
+        </g>
+        <g class="loop-node" data-phase="2">
+          <circle cx="545" cy="95" r="52" fill="var(--d1-soft)" stroke="var(--d1)" stroke-width="3"/>
+          <text x="545" y="82" text-anchor="middle" font-size="24">✅</text>
+          <text x="545" y="104" text-anchor="middle" font-size="13" fill="var(--ink)"><tspan class="en">Verify</tspan><tspan class="ja" lang="ja">検証</tspan></text>
+          <text x="545" y="120" text-anchor="middle" font-size="10" fill="var(--ink-2)"><tspan class="en">results</tspan><tspan class="ja" lang="ja">結果</tspan></text>
+        </g>
+        <g stroke="currentColor" stroke-width="2.5" fill="none">
+          <line x1="171" y1="95" x2="272" y2="95" marker-end="url(#arr)"/>
+          <line x1="386" y1="95" x2="487" y2="95" marker-end="url(#arr)"/>
+          <path d="M 545 152 C 545 215, 115 215, 118 155" marker-end="url(#arr)"/>
+        </g>
+        <text x="330" y="225" text-anchor="middle" font-size="11.5" fill="var(--ink-2)"><tspan class="en">repeat until done — you can interrupt at any point (Esc)</tspan><tspan class="ja" lang="ja">完了まで繰り返し — いつでも割り込めます（Esc）</tspan></text>
+      </svg>
+      <div class="controls">
+        <button type="button" class="btn small" data-loop-step><span class="en">Step through the loop ▸</span><span class="ja" lang="ja">ループを1歩進める ▸</span></button>
+      </div>
+      <div class="caption-live" data-loop-caption aria-live="polite"></div>
+      <figcaption><span class="en">The heartbeat of every agent. Each pass through the loop uses what it just learned.</span><span class="ja" lang="ja">すべてのエージェントの心臓部。ループを回るたびに、直前の学びを次に活かします。</span></figcaption>
+    </figure>
+
+    <!-- Permission modes rail -->
+    <figure class="diagram" id="dg-modes">
+      <div class="rail" aria-hidden="true"></div>
+      <div class="rail-stops" role="group" aria-label="Permission modes — from most careful to most autonomous">
+        <button type="button" class="rail-stop" data-mode="0" aria-pressed="true">🗺 <span class="en">Plan only</span><span class="ja" lang="ja">計画のみ</span></button>
+        <button type="button" class="rail-stop" data-mode="1" aria-pressed="false">✋ <span class="en">Ask each time</span><span class="ja" lang="ja">毎回確認</span></button>
+        <button type="button" class="rail-stop" data-mode="2" aria-pressed="false">✍ <span class="en">Auto-accept edits</span><span class="ja" lang="ja">編集は自動承認</span></button>
+        <button type="button" class="rail-stop" data-mode="3" aria-pressed="false">⚡ <span class="en">Full auto</span><span class="ja" lang="ja">フルオート</span></button>
+      </div>
+      <div class="rail-desc" data-mode-desc="0"><span class="en"><strong>Plan only:</strong> the agent may read everything but change nothing. It proposes a plan; work starts only after you approve. Perfect while you’re learning — and for anything important.</span><span class="ja" lang="ja"><strong>計画のみ：</strong>エージェントは何でも読めますが、何も変更できません。計画を提案し、あなたが承認して初めて作業開始。学習中や重要な作業に最適です。</span></div>
+      <div class="rail-desc" data-mode-desc="1" hidden><span class="en"><strong>Ask each time:</strong> the default. Every consequential action — editing a file, running a command — pauses for your yes/no. You see everything before it happens.</span><span class="ja" lang="ja"><strong>毎回確認：</strong>標準設定。ファイル編集やコマンド実行など重要な操作のたびに、あなたのYes/Noを待ちます。実行前にすべて確認できます。</span></div>
+      <div class="rail-desc" data-mode-desc="2" hidden><span class="en"><strong>Auto-accept edits:</strong> file edits proceed without asking; bigger actions still pause. A comfortable middle gear once trust is established.</span><span class="ja" lang="ja"><strong>編集は自動承認：</strong>ファイル編集は確認なしで進み、より大きな操作は引き続き確認されます。信頼関係ができてからの快適な中間ギアです。</span></div>
+      <div class="rail-desc" data-mode-desc="3" hidden><span class="en"><strong>Full auto:</strong> the agent works start-to-finish and reports back. Powerful for well-defined tasks in safe environments — you’ll meet this properly in the workshop.</span><span class="ja" lang="ja"><strong>フルオート：</strong>エージェントが最初から最後まで作業して報告します。安全な環境での明確なタスクに強力。ワークショップで正式に体験します。</span></div>
+      <figcaption><span class="en">The trust dial. You choose the gear — and can change it at any moment.</span><span class="ja" lang="ja">信頼のダイヤル。ギアを選ぶのはあなた。いつでも切り替えられます。</span></figcaption>
+    </figure>
+
+    <!-- Context window fill -->
+    <figure class="diagram" id="dg-context">
+      <div class="ctx-bar" data-ctx-bar aria-hidden="true"></div>
+      <div class="ctx-legend">
+        <span class="k"><span class="sw" style="background:var(--d3)"></span><span class="en">your messages</span><span class="ja" lang="ja">あなたのメッセージ</span></span>
+        <span class="k"><span class="sw" style="background:var(--d2)"></span><span class="en">files it read</span><span class="ja" lang="ja">読み込んだファイル</span></span>
+        <span class="k"><span class="sw" style="background:var(--d4)"></span><span class="en">its replies</span><span class="ja" lang="ja">AIの返答</span></span>
+        <span class="k"><span class="sw" style="background:var(--d1)"></span><span class="en">📌 CLAUDE.md (always reloaded)</span><span class="ja" lang="ja">📌 CLAUDE.md（毎回再読込）</span></span>
+      </div>
+      <input type="range" class="ctx-slider" data-ctx-slider min="10" max="100" value="25" aria-label="Simulate how full the context window is">
+      <div class="caption-live" data-ctx-caption aria-live="polite"></div>
+      <figcaption><span class="en">Drag the slider: a session filling up. Past ~70%, early details fade — context rot.</span><span class="ja" lang="ja">スライダーを動かすと、セッションが埋まっていきます。約70%を超えると初期の内容が霞んでいく——これがコンテキストの劣化です。</span></figcaption>
+    </figure>
+
+    <!-- Two tools comparison -->
+    <figure class="diagram" id="dg-tools" style="background:transparent;border:none;padding:0">
+      <div class="tools-grid">
+        <div class="tool-card copilot">
+          <h3>🟦 GitHub Copilot</h3>
+          <ul>
+            <li><span class="en"><strong>Lives in:</strong> VS Code &amp; github.com</span><span class="ja" lang="ja"><strong>住まい：</strong>VS Codeとgithub.com</span></li>
+            <li><span class="en"><strong>Feels like:</strong> a helpful pair at your elbow</span><span class="ja" lang="ja"><strong>感覚：</strong>隣に座る頼れる相棒</span></li>
+            <li><span class="en"><strong>Modes:</strong> Chat · Edit · Agent</span><span class="ja" lang="ja"><strong>モード：</strong>Chat・Edit・Agent</span></li>
+            <li><span class="en"><strong>Standing memo:</strong> <code>copilot-instructions.md</code> (reads CLAUDE.md too)</span><span class="ja" lang="ja"><strong>常設メモ：</strong><code>copilot-instructions.md</code>（CLAUDE.mdも読める）</span></li>
+            <li><span class="en"><strong>Team knowledge:</strong> Copilot Spaces</span><span class="ja" lang="ja"><strong>チームの知識：</strong>Copilot Spaces</span></li>
+            <li><span class="en"><strong>Shines at:</strong> working in &amp; around code you can see</span><span class="ja" lang="ja"><strong>得意技：</strong>目の前のコードまわりの作業</span></li>
+          </ul>
+        </div>
+        <div class="tool-card claude">
+          <h3>🟧 Claude Code</h3>
+          <ul>
+            <li><span class="en"><strong>Lives in:</strong> the terminal (+ VS Code, web, desktop)</span><span class="ja" lang="ja"><strong>住まい：</strong>ターミナル（＋VS Code・Web・デスクトップ）</span></li>
+            <li><span class="en"><strong>Feels like:</strong> a capable colleague you brief</span><span class="ja" lang="ja"><strong>感覚：</strong>ブリーフィングを渡せる有能な同僚</span></li>
+            <li><span class="en"><strong>Modes:</strong> the trust dial — plan / ask / auto</span><span class="ja" lang="ja"><strong>モード：</strong>信頼のダイヤル——計画／確認／自動</span></li>
+            <li><span class="en"><strong>Standing memo:</strong> <code>CLAUDE.md</code></span><span class="ja" lang="ja"><strong>常設メモ：</strong><code>CLAUDE.md</code></span></li>
+            <li><span class="en"><strong>Team knowledge:</strong> skills &amp; MCP</span><span class="ja" lang="ja"><strong>チームの知識：</strong>スキルとMCP</span></li>
+            <li><span class="en"><strong>Shines at:</strong> delegating whole tasks end-to-end</span><span class="ja" lang="ja"><strong>得意技：</strong>タスク丸ごとの委任</span></li>
+          </ul>
+        </div>
+      </div>
+      <figcaption><span class="en">Same concepts, different homes. Everything you learn this week powers both.</span><span class="ja" lang="ja">概念は同じ、住まいが違うだけ。今週の学びは両方に効きます。</span></figcaption>
+    </figure>
+
+    <!-- MCP hub -->
+    <figure class="diagram" id="dg-mcp">
+      <svg viewBox="0 0 660 260" role="img" aria-label="MCP as a USB-C hub: your agent connects through one MCP port to a calendar, a wiki, GitHub, and a database." style="min-width:520px">
+        <g class="mcp-spoke"><line x1="330" y1="130" x2="120" y2="52" stroke="var(--d3)" stroke-width="2.5"/></g>
+        <g class="mcp-spoke"><line x1="330" y1="130" x2="120" y2="208" stroke="var(--d2)" stroke-width="2.5"/></g>
+        <g class="mcp-spoke"><line x1="330" y1="130" x2="540" y2="52" stroke="var(--d4)" stroke-width="2.5"/></g>
+        <g class="mcp-spoke"><line x1="330" y1="130" x2="540" y2="208" stroke="var(--d5)" stroke-width="2.5"/></g>
+        <rect x="60" y="24" width="120" height="56" rx="12" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="2"/>
+        <text x="120" y="48" text-anchor="middle" font-size="16">📅</text>
+        <text x="120" y="68" text-anchor="middle" font-size="11.5" fill="var(--ink)"><tspan class="en">Calendar</tspan><tspan class="ja" lang="ja">カレンダー</tspan></text>
+        <rect x="60" y="180" width="120" height="56" rx="12" fill="var(--d2-soft)" stroke="var(--d2)" stroke-width="2"/>
+        <text x="120" y="204" text-anchor="middle" font-size="16">📚</text>
+        <text x="120" y="224" text-anchor="middle" font-size="11.5" fill="var(--ink)"><tspan class="en">Wiki / Notion</tspan><tspan class="ja" lang="ja">Wiki／Notion</tspan></text>
+        <rect x="480" y="24" width="120" height="56" rx="12" fill="var(--d4-soft)" stroke="var(--d4)" stroke-width="2"/>
+        <text x="540" y="48" text-anchor="middle" font-size="16">🗂</text>
+        <text x="540" y="68" text-anchor="middle" font-size="11.5" fill="var(--ink)">GitHub</text>
+        <rect x="480" y="180" width="120" height="56" rx="12" fill="var(--d5-soft)" stroke="var(--d5)" stroke-width="2"/>
+        <text x="540" y="204" text-anchor="middle" font-size="16">🗄</text>
+        <text x="540" y="224" text-anchor="middle" font-size="11.5" fill="var(--ink)"><tspan class="en">Database</tspan><tspan class="ja" lang="ja">データベース</tspan></text>
+        <circle cx="330" cy="130" r="46" fill="var(--accent)" />
+        <text x="330" y="124" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--accent-ink)">MCP</text>
+        <text x="330" y="142" text-anchor="middle" font-size="9.5" fill="var(--accent-ink)"><tspan class="en">USB-C for AI</tspan><tspan class="ja" lang="ja">AIのUSB-C</tspan></text>
+        <rect x="255" y="212" width="150" height="40" rx="12" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+        <text x="330" y="237" text-anchor="middle" font-size="12.5" fill="var(--ink)">🤖 <tspan class="en">Your agent</tspan><tspan class="ja" lang="ja">あなたのエージェント</tspan></text>
+        <line x1="330" y1="212" x2="330" y2="178" stroke="currentColor" stroke-width="2.5"/>
+      </svg>
+      <div style="text-align:center"><span class="mcp-trust">⚠️ <span class="en">Only plug in servers you trust</span><span class="ja" lang="ja">信頼できるサーバーだけを接続</span></span></div>
+      <figcaption><span class="en">One standard port; each MCP server is a device. Same permission system you already know.</span><span class="ja" lang="ja">標準ポートは1つ、MCPサーバーがデバイス。権限の仕組みはおなじみのものと同じです。</span></figcaption>
+    </figure>
+
+  </div>
+</div>
