@@ -141,7 +141,7 @@ body {
 }
 .topbar-row1 {
   max-width: 1060px; margin: 0 auto; padding: 12px 20px 10px;
-  display: flex; align-items: center; gap: 14px;
+  display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap;
   border-bottom: 1px solid var(--hairline);
 }
 .brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
@@ -623,6 +623,9 @@ footer.site .inner { max-width: 1060px; margin: 0 auto; display: flex; flex-dire
 /* ── responsive & motion ──────────────────────────────────────────── */
 
 @media (max-width: 720px) {
+  .topbar-row1 { padding: 10px 14px 8px; }
+  .topbar-row2 { padding: 8px 14px 10px; }
+  .brand .name { font-size: 0.92rem; }
   .tt-head { display: none; }
   .tt-row { grid-template-columns: 40px 1fr; grid-template-rows: auto auto; row-gap: 8px; }
   .tt-row .t-time { display: none; }
