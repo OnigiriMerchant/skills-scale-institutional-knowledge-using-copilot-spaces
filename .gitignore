@@ -1,37 +1,17 @@
-# Compiled source #
-###################
-*.com
-*.class
-*.dll
-*.exe
-*.o
-*.so
+# Secrets — never commit API tokens
+.env
+.env.*
+!.env.example
+!ai-fluency-survey/handover/env.example
 
-# Packages #
-############
-# it's better to unpack these files and commit the raw source
-# git has its own built in compression methods
-*.7z
-*.dmg
-*.gz
-*.iso
-*.jar
-*.rar
-*.tar
-*.zip
+# Survey response data contains colleagues' names and emails — never commit
+ai-fluency-survey/data/
 
-# Logs and databases #
-######################
-*.log
-*.sql
-*.sqlite
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
 
-# OS generated files #
-######################
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+# Node
+node_modules/

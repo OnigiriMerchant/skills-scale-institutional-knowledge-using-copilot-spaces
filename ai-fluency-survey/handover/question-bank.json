@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "title": "AI Fluency Check-in",
+    "intro": "Ahead of our AI training workshop and hackathon, we'd like a snapshot of where everyone is with AI tools today. This takes about 5-10 minutes.\n\nThis is not a test and there are no wrong answers. Honest answers help us pitch the training at the right level, build balanced hackathon teams, and focus on what's actually useful to you. Your individual answers are only seen by the organizing team.",
+    "versions": {
+      "short": {
+        "description": "The 10 questions with in_short_version=true, ~5 min",
+        "max_score": 27,
+        "bands": [
+          { "name": "Explorer", "emoji": "🌱", "min": 0, "max": 9 },
+          { "name": "Practitioner", "emoji": "🔧", "min": 10, "max": 18 },
+          { "name": "Power User", "emoji": "🚀", "min": 19, "max": 27 }
+        ]
+      },
+      "medium": {
+        "description": "All 20 questions, ~8-10 min (recommended)",
+        "max_score": 37,
+        "bands": [
+          { "name": "Explorer", "emoji": "🌱", "min": 0, "max": 12 },
+          { "name": "Practitioner", "emoji": "🔧", "min": 13, "max": 24 },
+          { "name": "Power User", "emoji": "🚀", "min": 25, "max": 37 }
+        ]
+      }
+    }
+  },
+  "contact_fields": [
+    { "id": "name", "form_question_type": "Name", "title": "Name", "required": true },
+    { "id": "email", "form_question_type": "Email", "title": "Work email", "required": true },
+    {
+      "id": "department",
+      "form_question_type": "SingleSelect",
+      "title": "Team / department",
+      "required": true,
+      "options": ["CUSTOMIZE_ME: replace with your org's team list before building"]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "section": "Your AI use today",
+      "title": "Q1. Where do you currently use AI tools the most?",
+      "form_question_type": "SingleSelect",
+      "required": true,
+      "in_short_version": false,
+      "scored": false,
+      "options": [
+        "Mostly at work",
+        "Mostly in my personal life",
+        "Both about equally",
+        "I don't really use AI tools yet"
+      ],
+      "analysis_note": "Reveals personal fluency not transferring into work."
+    },
+    {
+      "id": "q2",
+      "section": "Your AI use today",
+      "title": "Q2. How often do you use AI tools (like ChatGPT, Claude, Copilot, or Gemini)?",
+      "form_question_type": "SingleSelect",
+      "required": true,
+      "in_short_version": true,
+      "scored": true,
+      "scoring": {
+        "method": "map",
+        "map": {
+          "Never used one": 0,
+          "Tried it once or twice": 1,
+          "A few times a month": 2,
+          "A few times a week": 3,
+          "Daily — it's part of how I work": 4
+        }
+      },
+      "options": [
+        "Never used one",
+        "Tried it once or twice",
+        "A few times a month",
+        "A few times a week",
+        "Daily — it's part of how I work"
+      ]
+    },
+    {
+      "id": "q3",
+      "section": "Your AI use today",
+      "title": "Q3. Which of these have you used at least once? Select all that apply.",
+      "form_question_type": "MultiSelect",
+      "required": true,
+      "in_short_version": true,
+      "scored": true,
+      "scoring": {
+        "method": "count",
+        "exclude_options": ["None of these"],
+        "thresholds": [
+          { "min_selected": 5, "points": 3 },
+          { "min_selected": 3, "points": 2 },
+          { "min_selected": 1, "points": 1 },
+          { "min_selected": 0, "points": 0 }
+        ]
+      },
+      "options": [
+        "ChatGPT",
+        "Claude",
+        "Microsoft Copilot or GitHub Copilot",
+        "Google Gemini",
+        "AI features inside everyday tools (e.g. Monday.com AI, Notion AI, Canva, Grammarly)",
+        "Image, video, or audio generators (e.g. Midjourney, DALL·E, ElevenLabs)",
+        "None of these"
+      ]
+    },
+    {
+      "id": "q4",
+      "section": "Your AI use today",
+      "title": "Q4. What kinds of things have you used AI for? Select all that apply.",
+      "form_question_type": "MultiSelect",
+      "required": true,
+      "in_short_version": true,
+      "scored": true,
+      "scoring": {
+        "method": "count",
+        "exclude_options": ["I haven't really used AI yet"],
+        "thresholds": [
+          { "min_selected": 5, "points": 3 },
+          { "min_selected": 3, "points": 2 },
+          { "min_selected": 1, "points": 1 },
+          { "min_selected": 0, "points": 0 }
+        ]
+      },
+      "options": [
+        "Writing or editing (emails, documents, posts)",
+        "Summarizing long documents or meetings",
+        "Brainstorming and idea generation",
+        "Research or answering questions",
+        "Analyzing data or spreadsheets",
+        "Creating images, slides, or other visuals",
+        "Automating repetitive tasks or workflows",
+        "Writing code or formulas",
+        "I haven't really used AI yet"
+      ]
+    },
+    {
+      "id": "q5",
+      "section": "Skills and know-how",
+      "title": "Q5. Which best describes how you write instructions (prompts) for an AI tool?",
+      "form_question_type": "SingleSelect",
+      "required": true,
+      "in_short_version": true,
+      "scored": true,
+      "scoring": {
+        "method": "map",
+        "map": {
+          "I haven't written a prompt yet": 0,
+          "I ask short questions and take whatever I get": 1,
+          "I add context or details when the first answer isn't right": 2,
+          "I usually give the AI a role, background context, examples, and the format I want": 3,
+          "I build and reuse structured prompts or templates for repeat tasks": 4
+        }
+      },
+      "options": [
+        "I haven't written a prompt yet",
+        "I ask short questions and take whatever I get",
+        "I add context or details when the first answer isn't right",
+        "I usually give the AI a role, background context, examples, and the format I want",
+        "I build and reuse structured prompts or templates for repeat tasks"
+      ]
+    },
+    {
+      "id": "q6",
+      "section": "Skills and know-how",
+      "title": "Q6. When an AI's answer isn't what you needed, what do you usually do?",
+      "form_question_type": "SingleSelect",
+      "required": true,
+      "in_short_version": true,
+      "scored": true,
+      "scoring": {
+        "method": "map",
+        "map": {
+          "I haven't used AI enough to say": 0,
+          "Give up and do the task myself": 1,
+          "Ask again, maybe reworded a little": 2,
+          "Refine my prompt — add context, examples, or constraints — until it's right": 3,
+          "Break the task into steps and guide the AI through them, or switch to a better tool": 4
+        }
+      },
+      "options": [
+        "I haven't used AI enough to say",
+        "Give up and do the task myself",
+        "Ask again, maybe reworded a little",
+        "Refine my prompt — add context, examples, or constraints — until it's right",
+        "Break the task into steps and guide the AI through them, or switch to a better tool"
+      ]
+    },
+    {
+      "id": "q7",
+      "section": "Skills and know-how",
+      "title": "Q7. How confident do you feel using AI tools in your day-to-day work?",
+      "form_question_type": "Rating",
+      "rating_max": 5,
+      "required": true,
+      "in_short_version": true,
+      "scored": true,
+      "scoring": { "method": "stars_minus_one" }
+    },
+    {
+      "id": "q8",
+      "section": "Skills and know-how",
+      "title": "Q8. Which of these terms could you comfortably explain to a colleague? Select all that apply.",
+      "form_question_type": "MultiSelect",
+      "required": true,
+      "in_short_version": true,
+      "scored": true,
+      "scoring": {
+        "method": "count",
+        "exclude_options": ["None of these yet"],
+        "thresholds": [
+          { "min_selected": 5, "points": 3 },
+          { "min_selected": 3, "points": 2 },
+          { "min_selected": 1, "points": 1 },
+          { "min_selected": 0, "points": 0 }
+        ]
+      },
+      "options": [
+        "Prompt",
+        "Hallucination (when AI confidently makes things up)",
+        "Large Language Model (LLM)",
+        "AI agent",
+        "Context window",
+        "Fine-tuning or RAG",
+        "None of these yet"
+      ]
+    },
+    {
+      "id": "q9",
+      "section": "Skills and know-how",
+      "title": "Q9. Have you ever built anything with AI beyond chatting with it?",
+      "form_question_type": "SingleSelect",
+      "required": true,
+      "in_short_version": false,
+      "scored": true,
+      "scoring": {
+        "method": "map",
+        "map": {
+          "No, chatting is as far as I've gone": 0,
+          "I've tinkered — e.g. a custom GPT/project, or a saved prompt setup": 1,
+          "Yes, using no-code tools (automations, workflows, bots)": 2,
+          "Yes, involving code or APIs": 3
+        }
+      },
+      "options": [
+        "No, chatting is as far as I've gone",
+        "I've tinkered — e.g. a custom GPT/project, or a saved prompt setup",
+        "Yes, using no-code tools (automations, workflows, bots)",
+        "Yes, involving code or APIs"
+      ],
+      "analysis_note": "Best single signal for hackathon team balancing."
+    },
+    {
+      "id": "q10",
+      "section": "Judgment and safe use",
+      "title": "Q10. An AI chatbot gives you a confident, detailed answer full of facts and figures. What's the safest assumption?",
+      "form_question_type": "SingleSelect",
+      "required": true,
+      "in_short_version": true,
+      "scored": true,
+      "scoring": {
+        "method": "map",
+        "map": {
+          "If it sounds confident and detailed, it's almost certainly correct": 0,
+          "It's correct as long as I'm using a recent version of the tool": 0,
+          "It may contain made-up or outdated details, so I should verify anything important": 2,
+          "AI tools can't be used for factual questions at all": 1
+        }
+      },
+      "options": [
+        "If it sounds confident and detailed, it's almost certainly correct",
+        "It's correct as long as I'm using a recent version of the tool",
+        "It may contain made-up or outdated details, so I should verify anything important",
+        "AI tools can't be used for factual questions at all"
+      ]
+    },
+    {
+      "id": "q11",
+      "section": "Judgment and safe use",
+      "title": "Q11. You need to email a client, including pricing from our rate card. What's the best way to use AI?",
+      "form_question_type": "SingleSelect",
+      "required": true,
+      "in_short_version": false,
+      "scored": true,
+      "scoring": {
+        "method": "map",
+        "map": {
+          "Ask AI to write it and send what it produces": 0,
+          "Ask AI to draft the structure and tone, then insert and double-check the pricing myself": 2,
+          "AI shouldn't be used for client emails at all": 1,
+          "I wouldn't know how to approach this": 0
+        }
+      },
+      "options": [
+        "Ask AI to write it and send what it produces",
+        "Ask AI to draft the structure and tone, then insert and double-check the pricing myself",
+        "AI shouldn't be used for client emails at all",
+        "I wouldn't know how to approach this"
+      ]
+    },
+    {
+      "id": "q12",
+      "section": "Judgment and safe use",
+      "title": "Q12. When AI gives you facts you plan to use in real work, how often do you check them against another source?",
+      "form_question_type": "SingleSelect",
+      "required": true,
+      "in_short_version": false,
+      "scored": true,
+      "scoring": {
+        "method": "map",
+        "map": {
+          "I haven't used AI for factual work": 0,
+          "Rarely — I generally trust the output": 0,
+          "Sometimes, if something feels off": 1,
+          "Usually": 2,
+          "Always, for anything that matters": 3
+        }
+      },
+      "options": [
+        "I haven't used AI for factual work",
+        "Rarely — I generally trust the output",
+        "Sometimes, if something feels off",
+        "Usually",
+        "Always, for anything that matters"
+      ]
+    },
+    {
+      "id": "q13",
+      "section": "Judgment and safe use",
+      "title": "Q13. Which of these is generally safest to paste into a public AI chatbot?",
+      "form_question_type": "SingleSelect",
+      "required": true,
+      "in_short_version": false,
+      "scored": true,
+      "scoring": {
+        "method": "map",
+        "map": {
+          "A client's name and their contract amounts": 0,
+          "A colleague's performance review": 0,
+          "A generic paragraph you wrote that contains no confidential information": 2,
+          "Anything — the chat is private": 0
+        }
+      },
+      "options": [
+        "A client's name and their contract amounts",
+        "A colleague's performance review",
+        "A generic paragraph you wrote that contains no confidential information",
+        "Anything — the chat is private"
+      ]
+    },
+    {
+      "id": "q14",
+      "section": "Judgment and safe use",
+      "title": "Q14. Do you know what our company's guidelines say about using AI at work?",
+      "form_question_type": "SingleSelect",
+      "required": true,
+      "in_short_version": false,
+      "scored": false,
+      "options": [
+        "Yes, I know them well",
+        "I know they exist, but not the details",
+        "I don't think we have any",
+        "No idea"
+      ],
+      "analysis_note": "High 'no idea' rate means the workshop needs a policy segment."
+    },
+    {
+      "id": "q15",
+      "section": "The workshop and hackathon",
+      "title": "Q15. Which topics would be most valuable to you? Pick up to 3.",
+      "form_question_type": "MultiSelect",
+      "required": true,
+      "in_short_version": true,
+      "scored": false,
+      "options": [
+        "AI basics: what it can and can't do",
+        "Writing better prompts",
+        "Using AI for writing and communication",
+        "Using AI for analysis and spreadsheets",
+        "Automating repetitive work",
+        "AI features in tools we already use (including Monday.com)",
+        "Using AI safely: privacy, data, and accuracy",
+        "Building a small AI-powered project (hackathon prep)"
+      ],
+      "analysis_note": "Rank by votes; top 3-4 become the workshop modules."
+    },
+    {
+      "id": "q16",
+      "section": "The workshop and hackathon",
+      "title": "Q16. What holds you back from using AI more? Select all that apply.",
+      "form_question_type": "MultiSelect",
+      "required": false,
+      "in_short_version": false,
+      "scored": false,
+      "options": [
+        "Not sure where to start",
+        "Worried about accuracy or quality",
+        "Privacy or confidentiality concerns",
+        "Unclear whether it's allowed at work",
+        "No time to learn it",
+        "I tried it and the results weren't useful",
+        "Nothing — I already use it plenty",
+        "I'm not interested"
+      ]
+    },
+    {
+      "id": "q17",
+      "section": "The workshop and hackathon",
+      "title": "Q17. How excited are you about AI changing how we work?",
+      "form_question_type": "Rating",
+      "rating_max": 5,
+      "required": true,
+      "in_short_version": false,
+      "scored": false,
+      "analysis_note": "Cross-reference with band: low-fluency + high-excitement = quickest wins."
+    },
+    {
+      "id": "q18",
+      "section": "The workshop and hackathon",
+      "title": "Q18. In the hackathon, which roles appeal to you? Select all that apply.",
+      "form_question_type": "MultiSelect",
+      "required": false,
+      "in_short_version": false,
+      "scored": false,
+      "options": [
+        "Coming up with the idea",
+        "Building or configuring the solution",
+        "Designing how it looks and feels",
+        "Testing it and finding problems",
+        "Presenting it to the group",
+        "Organizing the team and keeping us on track",
+        "Not sure yet"
+      ],
+      "analysis_note": "Used with scores for snake-draft team formation."
+    },
+    {
+      "id": "q19",
+      "section": "The workshop and hackathon",
+      "title": "Q19. Describe one repetitive or annoying task in your job that you'd love to hand off to AI.",
+      "form_question_type": "LongText",
+      "required": false,
+      "in_short_version": false,
+      "scored": false,
+      "analysis_note": "Cluster into themes -> hackathon project prompts."
+    },
+    {
+      "id": "q20",
+      "section": "The workshop and hackathon",
+      "title": "Q20. Anything you're hoping to get out of the workshop or hackathon — or any concerns?",
+      "form_question_type": "LongText",
+      "required": false,
+      "in_short_version": true,
+      "scored": false
+    }
+  ],
+  "writeback_columns": [
+    { "id": "score_auto", "title": "Score (auto)", "board_column_type": "numbers" },
+    {
+      "id": "band_auto",
+      "title": "Band (auto)",
+      "board_column_type": "status",
+      "labels": ["🌱 Explorer", "🔧 Practitioner", "🚀 Power User"]
+    },
+    { "id": "flags_auto", "title": "Flags (auto)", "board_column_type": "long_text" }
+  ]
+}
