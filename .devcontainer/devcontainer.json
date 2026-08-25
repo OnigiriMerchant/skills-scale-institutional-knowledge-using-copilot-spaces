@@ -1,32 +1,18 @@
 {
-  "name": "Python 3",
-  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "name": "AI Onboarding Express",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "customizations": {
     "vscode": {
       "extensions": [
         "GitHub.copilot",
         "GitHub.copilot-chat",
-        "ms-python.python",
-        "ms-python.debugpy",
-        "ms-vscode.live-server",
-        "mechatroner.rainbow-csv"
+        "ms-vscode.live-server"
       ],
       "settings": {
         "livePreview.openPreviewTarget": "External Browser",
-        "chat.implicitContext.suggestedContext": false,
-
-        // These are defaults but keeping them here for clarity and explicitness
-        "github.copilot.chat.codeGeneration.useInstructionFiles": true,
-        "chat.promptFilesLocations": {
-          ".github/prompts": true
-        },
-        "chat.instructionsFilesLocations": {
-          ".github/instructions": true
-        },
-        "chat.modeFilesLocations": {
-          ".github/chatmodes": true
-        }
+        "github.copilot.chat.codeGeneration.useInstructionFiles": true
       }
     }
-  }
+  },
+  "postCreateCommand": "node onboarding/tools/build.mjs"
 }
