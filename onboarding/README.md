@@ -6,11 +6,15 @@ A bilingual (EN/日本語), self-paced, 5-day × 2-hour onboarding that prepares
 
 | Path | What it is |
 |---|---|
+| `HANDOVER.md` | **Start here if you're taking over development** — setup, workflow, first tasks |
+| `gsite/` | **Deployment**: Google Apps Script bundle + step-by-step guide for hosting on the internal Google Site, incl. progress collection |
 | `src/` | **Source of truth.** All curriculum content (`src/content/*.mjs`, every string `{en, ja}`), page skeleton, styles, app logic |
-| `tools/build.mjs` | Zero-dependency builder: validates content (fails on any missing translation, bad quiz answer, or broken reference), then emits everything below |
-| `dist/index.html` | **The interactive platform** — full document for GitHub Pages |
+| `tools/build.mjs` · `tools/print.mjs` | Zero-dependency builders: validate content (failing on any missing translation, bad quiz answer, or broken reference), then emit everything below |
+| `tools/qa.mjs` · `tools/make-docs.mjs` | Browser QA suite and PDF/Word generator (`cd tools && npm install && npx playwright install chromium`) |
+| `dist/index.html` | **The interactive platform** — one self-contained file (GitHub Pages document and the file pasted into Apps Script) |
 | `dist/artifact.html` | Same platform, wrapperless — for publishing as a Claude Artifact |
-| `guide/` | **The printable guide** — generated bilingual markdown (per-day pages, glossary, resources, badges, `FULL-GUIDE.md` for one-shot printing) |
+| `dist/AI-Onboarding-Express-Guide.pdf` / `.docx` | The polished printable guide for Drive/Site embedding |
+| `guide/` | The guide as generated bilingual markdown (per-day pages, glossary, resources, badges, `FULL-GUIDE.md` for one-shot printing) |
 
 **Golden rule: never hand-edit `dist/` or `guide/`.** Change `src/`, then run:
 

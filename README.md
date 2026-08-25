@@ -1,37 +1,35 @@
-<div align="center">
+# 🚄 AI Onboarding Express
 
-# 🎉 Congratulations OnigiriMerchant! 🎉
+A bilingual (EN/日本語) self-paced onboarding program that prepares non-engineer
+citizen developers for a 2-week AI workshop + hackathon: agentic AI foundations,
+the tool stack (VS Code + GitHub Copilot + Claude Code), terminology, and best
+practices — 5 days × 2 hours, fun-first, theory-first, hands-on optional.
 
-<img src="https://octodex.github.com/images/welcometocat.png" height="200px" />
+**Everything lives in [`onboarding/`](onboarding/).** Start here:
 
-### 🌟 You've successfully completed the exercise! 🌟
+| You are… | Read this first |
+|---|---|
+| The intern taking over development | [`onboarding/HANDOVER.md`](onboarding/HANDOVER.md) |
+| Deploying to the internal Google Site | [`onboarding/gsite/README.md`](onboarding/gsite/README.md) |
+| Just exploring the project | [`onboarding/README.md`](onboarding/README.md) |
+| A participant who wants the printable guide | [`onboarding/guide/`](onboarding/guide/) or the PDF in [`onboarding/dist/`](onboarding/dist/) |
 
-## 🚀 Share Your Success!
+## The 10-second tour
 
-**Show off your new skills and inspire others!**
+- `onboarding/src/` — **single source of truth**: all curriculum content (every string `{en, ja}`), styles, app logic
+- `onboarding/tools/build.mjs` — zero-dependency builder + bilingual validator → emits the platform (`dist/index.html`), the Claude-Artifact variant, and the markdown guide
+- `onboarding/dist/` — generated outputs, including the one-file platform and the Word/PDF guide
+- `onboarding/gsite/` — Google Apps Script bundle for internal hosting + progress collection
 
-<a href="https://twitter.com/intent/tweet?text=I%20just%20completed%20the%20%22Scale%20institutional%20knowledge%20using%20Copilot%20Spaces%22%20GitHub%20Skills%20hands-on%20exercise!%20%F0%9F%8E%89%0A%0Ahttps%3A%2F%2Fgithub.com%2FOnigiriMerchant%2Fskills-scale-institutional-knowledge-using-copilot-spaces%0A%0A%23GitHubSkills%20%23OpenSource%20%23GitHubLearn" target="_blank" rel="noopener noreferrer">
-  <img src="https://img.shields.io/badge/Share%20on%20X-1da1f2?style=for-the-badge&logo=x&logoColor=white" alt="Share on X" />
-</a>
-<a href="https://bsky.app/intent/compose?text=I%20just%20completed%20the%20%22Scale%20institutional%20knowledge%20using%20Copilot%20Spaces%22%20GitHub%20Skills%20hands-on%20exercise!%20%F0%9F%8E%89%0A%0Ahttps%3A%2F%2Fgithub.com%2FOnigiriMerchant%2Fskills-scale-institutional-knowledge-using-copilot-spaces%0A%0A%23GitHubSkills%20%23OpenSource%20%23GitHubLearn" target="_blank" rel="noopener noreferrer">
-  <img src="https://img.shields.io/badge/Share%20on%20Bluesky-0085ff?style=for-the-badge&logo=bluesky&logoColor=white" alt="Share on Bluesky" />
-</a>
-<a href="https://www.linkedin.com/feed/?shareActive=true&text=I%20just%20completed%20the%20%22Scale%20institutional%20knowledge%20using%20Copilot%20Spaces%22%20GitHub%20Skills%20hands-on%20exercise!%20%F0%9F%8E%89%0A%0Ahttps%3A%2F%2Fgithub.com%2FOnigiriMerchant%2Fskills-scale-institutional-knowledge-using-copilot-spaces%0A%0A%23GitHubSkills%20%23OpenSource%20%23GitHubLearn" target="_blank" rel="noopener noreferrer">
-  <img src="https://img.shields.io/badge/Share%20on%20LinkedIn-0077b5?style=for-the-badge&logo=linkedin&logoColor=white" alt="Share on LinkedIn" />
-</a>
+Rebuild after any `src/` change:
 
-### 🎯 What's Next?
-
-**Keep the momentum going!**
-
-[![](https://img.shields.io/badge/Return%20to%20Exercise-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/OnigiriMerchant/skills-scale-institutional-knowledge-using-copilot-spaces/issues/1)
-[![GitHub Skills](https://img.shields.io/badge/Explore%20GitHub%20Skills-000000?style=for-the-badge&logo=github&logoColor=white)](https://learn.github.com/skills)
-
-*There's no better way to learn than building things!* 🚀
-
-</div>
+```bash
+node onboarding/tools/build.mjs && node onboarding/tools/print.mjs
+```
 
 ---
 
-&copy; 2025 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
-
+*Repository provenance: this repo began as the GitHub Skills exercise
+"Scale institutional knowledge using Copilot Spaces" (the `docs/` OctoAcme
+files and `.github/steps|workflows` are its remnants — harmless, ignorable,
+and free to delete once the repo lives in its permanent home).*
