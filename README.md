@@ -30,6 +30,5 @@ node onboarding/tools/build.mjs && node onboarding/tools/print.mjs
 ---
 
 *Repository provenance: this repo began as the GitHub Skills exercise
-"Scale institutional knowledge using Copilot Spaces" (the `docs/` OctoAcme
-files and `.github/steps|workflows` are its remnants — harmless, ignorable,
-and free to delete once the repo lives in its permanent home).*
+"Scale institutional knowledge using Copilot Spaces"; the exercise files
+were removed once the project took over. Full history is in git.*
