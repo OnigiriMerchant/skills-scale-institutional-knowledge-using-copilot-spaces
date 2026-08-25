@@ -1,0 +1,43 @@
+AI ONBOARDING EXPRESS — handoff package for your work environment
+=================================================================
+
+You only need three things to go live on your work Google Site:
+
+  1. onboarding/dist/index.html
+       The entire interactive platform (one self-contained file).
+       Paste its contents into Google Apps Script — see step-by-step below.
+  2. onboarding/gsite/Code.gs + onboarding/gsite/README.md
+       The Apps Script server file and the full step-by-step deployment
+       guide (hosting, Google Sites embedding, progress collection Sheet,
+       updating, troubleshooting).
+  3. onboarding/dist/AI-Onboarding-Express-Guide.pdf (and .docx)
+       The printable bilingual guide — upload to your work Drive and
+       embed on the Site (Insert -> Drive).
+
+Taking over development? Read onboarding/HANDOVER.md first.
+
+Everything else (onboarding/src, onboarding/tools) is the source code.
+To give the project a home at work, create a private repo with your WORK
+GitHub account and upload this whole folder. To rebuild after edits:
+  node onboarding/tools/build.mjs   (platform + markdown guide)
+  node onboarding/tools/print.mjs   (print HTML for the PDF)
+No installs needed - any Node 18+.
+
+MOVING THE REPO TO THE COMPANY GITHUB (keeps full history)
+----------------------------------------------------------
+On a machine signed into the WORK GitHub (the source repo is public, so
+no personal credentials are needed to read it):
+
+  1. On the work GitHub: New repository (private), e.g. ai-onboarding-express.
+     Create it EMPTY - no README, no .gitignore.
+  2. In a terminal:
+       git clone --mirror https://github.com/OnigiriMerchant/skills-scale-institutional-knowledge-using-copilot-spaces.git tmp-mirror
+       cd tmp-mirror
+       git push --mirror <WORK-REPO-URL>
+       cd .. && rm -rf tmp-mirror
+  3. Fresh working clone from the work repo; make its default branch the
+     one containing the onboarding work (or merge it into main).
+
+No git on hand? Fallback: GitHub's "Download ZIP" on the source repo ->
+extract -> upload into a new work repo (web UI "Add file > Upload files",
+or GitHub Desktop). History is lost but the code is identical.
