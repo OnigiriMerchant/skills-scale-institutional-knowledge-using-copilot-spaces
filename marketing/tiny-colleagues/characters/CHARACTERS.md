@@ -41,6 +41,10 @@ every QA comparison is against these files, never against a previous scene.
   Baton-twirl stamp-play debuted in the Ep1 celebration.
 - Job: checking — stamps to confirm. **Agents check, the human approves.**
   Telop: 【はん子】判子を押す！ + ポンッ！確認！ / "STAMP! Checked!"
+- **Named regression — back-eyes**: during body turns, generated video has
+  painted はん子's face on its back (camera-locked features). Every turn
+  >90° gets per-frame review (gate G1b); repair with
+  `film/ep1/scripts/janus_fix.py`, never a re-roll of an approved take.
 - Star of every closing gag. Voice register (proposal): high squeaks,
   giggles, "pon!", worried whimper, dizzy warble.
 

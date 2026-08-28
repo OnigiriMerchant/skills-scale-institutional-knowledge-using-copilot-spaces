@@ -60,10 +60,25 @@ character sheet ──► lineup (canon)
 - **G1 Identity sweep**: extract frames every 0.5s for the full clip; verify
   every character stays on-model in every frame (generative video morphs
   DURING actions — emergence/unfolding beats are the highest risk).
+- **G1b Rotation / Janus check**: 0.5s sampling is NOT enough for turns.
+  Whenever a character rotates more than ~90° in a take, review EVERY frame
+  of the turn span. Named failure: facial features (eyes, lashes, mouth,
+  blush) staying camera-locked and appearing on the BACK of the head/body
+  ("back-eyes" — shipped once on はん子, caught by the user at Ep1 ~00:23).
 - **G2 Physics & contact**: same sweep, different lens — interpenetration,
   floating contacts, props vanishing mid-scene (the stamp must stay in はん子's
   possession unless the action says otherwise), fine-step (0.08s) any
   transition moment (e.g. capsule → bubble pop).
+- **Deterministic local repair beats re-rolling**: when a defect is small and
+  localized in an otherwise-approved take (a Janus face on a smooth surface,
+  a stray mark), repair the pixels rather than re-generating — a re-roll
+  gambles the whole performance. Reference implementation:
+  `film/ep1/scripts/janus_fix.py` (hand-keyframed ellipse over the feature
+  cluster + color gates constrained to the character's hole-filled, eroded
+  body mask + normalized-convolution fill that rebuilds pixels ONLY from the
+  body's own unmasked surface, so background can never bleed in; progressive
+  4-frame onset so features exit naturally). Cost: 0 credits, no timeline or
+  audio change.
 
 ## 4. Master-level gates (per edit/master)
 
@@ -164,6 +179,7 @@ pitch-shift (+5–7 semitones, formants preserved) for Ep2+.
 | Finding | Severity | Resolution |
 |---|---|---|
 | わけじろう wheels through capsule shell (birth) | Real physics defect | Fixed at keyframe (v6) + re-animated, gated adoption |
+| はん子 back-eyes during collab turn (Janus) | Real identity defect | Per-frame pixel repair (janus_fix.py), 31 frames, 0 credits; G1b gate added |
 | Desk lamp position drifts slightly between scenes | Minor | Accepted for Ep1; location reference sheets for Ep2+ |
 | Floating glowing envelopes / gag vignette background | None | Intentional stylization, documented |
 | Everything else (identity, junctions, telops, audio) | — | Passed all gates |
