@@ -69,24 +69,26 @@ character sheet ──► lineup (canon)
   floating contacts, props vanishing mid-scene (the stamp must stay in はん子's
   possession unless the action says otherwise), fine-step (0.08s) any
   transition moment (e.g. capsule → bubble pop).
-- **Fixing a defect inside an approved take — escalation ladder** (learned
-  the hard way on the はん子 back-eyes defect; two pixel-surgery attempts
-  were rejected before the editorial fix shipped):
-  1. **Editorial first.** Look for a cut that removes the defective span
-     entirely: trim the out-point, or a **match-cut on action** using clean
-     footage elsewhere in the SAME take (Ep1 shipped this — the Janus turn
-     was replaced by cutting from "stamp airborne" to the take's later
-     "stamp caught, facing camera" beat: zero fabricated pixels, same
-     segment duration, no timeline or audio ripple, and a better story
-     beat). Survey the take's unused footage before anything else.
-  2. **Pixel repair only for small, static marks** (a logo, a spot on a
-     smooth surface in a near-still shot). Blur-based fills read as smears
-     on textured surfaces in motion, and clone tools need clean same-shading
-     donor surface — on a rotating character neither holds. Do not attempt
-     multi-second repairs on moving geometry.
-  3. **Re-roll with a strengthened prompt** (anti-Janus language: "when a
-     character faces away, the back of its head/body is plain — its face is
-     never visible from behind"), gated adoption vs the incumbent.
+- **Fixing a defect inside an approved take — the quality bar is
+  uncompromised** (standing directive from the project owner, 2026-08-28:
+  no patched-pixel "surgical" fixes, ever). Every frame that ships must be
+  real production footage, indistinguishable from a first-pass render. Two
+  acceptable paths only:
+  1. **Editorial.** Remove the defective span entirely with real footage:
+     trim the out-point, or a **match-cut on action** using clean footage
+     elsewhere in the SAME take (Ep1 shipped this — the Janus turn was
+     replaced by cutting from "stamp airborne" to the take's later "stamp
+     caught, facing camera" beat: zero fabricated pixels, same segment
+     duration, no timeline or audio ripple, and a better story beat).
+     Survey the take's unused footage before anything else.
+  2. **Regenerate at the source.** Fix the keyframe, re-animate with
+     strengthened prompt locks (e.g. anti-Janus: "when a character faces
+     away, the back of its head/body is plain — its face is never visible
+     from behind"), and adopt only after full gated QA vs the incumbent.
+  Pixel inpainting/cloning on footage is NOT on this ladder. It was tried
+  twice on the back-eyes defect and rejected both times — blur fills smear
+  on textured surfaces in motion, and clone tools have no clean donor on
+  moving geometry. Do not propose it.
 
 ## 4. Master-level gates (per edit/master)
 
