@@ -106,7 +106,7 @@ s.addText("For the announcement mail, group chats and internal comms. Three dire
 const emojiOpts = [
   ["emoji_a", "OPTION A — LINE-stamp stickers", "Flat kawaii redraw, bold outlines. Most expressive; classic JP group-chat energy."],
   ["emoji_b", "OPTION B — 3D die-cut stickers", "The film's own renders as stickers. Zero identity drift; premium feel."],
-  ["emoji_c", "OPTION C — minimal emoji", "Face-only circles, readable at 32 px. For Slack/Teams reaction emoji."],
+  ["emoji_c", "OPTION C — minimal emoji", "Identity-anchored circles (messy bun, lens eye, heart+stamp, funnel arms) — proven readable at 64/32 px."],
 ];
 emojiOpts.forEach((o, i) => {
   const x = 0.55 + i * 4.13;
