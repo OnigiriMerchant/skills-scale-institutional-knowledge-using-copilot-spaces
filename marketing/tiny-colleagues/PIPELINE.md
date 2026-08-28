@@ -60,6 +60,13 @@ character sheet ──► lineup (canon)
 - **G1 Identity sweep**: extract frames every 0.5s for the full clip; verify
   every character stays on-model in every frame (generative video morphs
   DURING actions — emergence/unfolding beats are the highest risk).
+- **G1c Motion cadence (automated)**: generated clips sometimes ship with
+  baked-in duplicate frames (rendered at effective ~18fps, padded to 24) —
+  invisible until an edit point exposes the cadence break as stutter. Run
+  `scripts/cadence_check.py <clip>` on EVERY take before adoption; an
+  adopted take must be ~0% consecutive near-duplicates (near-static holds
+  can flag benignly — read the indices). The original collab take failed
+  this at ~25% and had to be re-rolled; all other Ep1 takes pass at 0%.
 - **G1b Rotation / Janus check**: 0.5s sampling is NOT enough for turns.
   Whenever a character rotates more than ~90° in a take, review EVERY frame
   of the turn span. Named failure: facial features (eyes, lashes, mouth,
@@ -189,7 +196,8 @@ pitch-shift (+5–7 semitones, formants preserved) for Ep2+.
 | Finding | Severity | Resolution |
 |---|---|---|
 | わけじろう wheels through capsule shell (birth) | Real physics defect | Fixed at keyframe (v6) + re-animated, gated adoption |
-| はん子 back-eyes during collab turn (Janus) | Real identity defect | Editorial match-cut on the stamp catch (source 0–4.71s + 6.33–7.63s); 0 credits; G1b gate added |
+| はん子 back-eyes during collab turn (Janus) | Real identity defect | Superseded: the whole take was re-rolled (below); G1b gate added |
+| Collab take baked-in duplicate frames (~25%, effective ~18fps) | Real cadence defect | Take re-rolled from the keyframe with anti-Janus + smooth-motion locks (job 19c38dcb); new take: 0% dups, clean featureless back during its turn; G1c gate added |
 | Desk lamp position drifts slightly between scenes | Minor | Accepted for Ep1; location reference sheets for Ep2+ |
 | Floating glowing envelopes / gag vignette background | None | Intentional stylization, documented |
 | Everything else (identity, junctions, telops, audio) | — | Passed all gates |

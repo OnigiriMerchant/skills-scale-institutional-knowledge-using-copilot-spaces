@@ -23,7 +23,7 @@ image references without regeneration. (CDN URLs expire; job IDs don't.)
 | s1 hook | 1080p hook clip | aae15860 (prefix) | @5.8, 3.5s |
 | s2 birth | v6-based re-animation (wheels fix) | 6c05a650-5760-4502-9001-46b36603b6a3 | @2.0, 6.5s |
 | s3n montage | 720p montage → Topaz 1080p | 9bedc7a5 → 25f0f9ee | @0, 8.7s |
-| s4n collab | twirl take (composite) | 3998652c (prefix) | @0–4.708s + @6.333–7.625s, match-cut on the stamp catch (6.0s total) |
+| s4n collab | re-rolled boop+toss take (cadence-clean) | 19c38dcb-3265-494a-b6f4-d4b8a817ff6e | @0, 6.0s |
 | s5 gag | 720p gag → Topaz 1080p | 786f8ffa → cb77b851 | @4.7, 4.5s |
 
 ## Superseded birth takes (kept for reference)
