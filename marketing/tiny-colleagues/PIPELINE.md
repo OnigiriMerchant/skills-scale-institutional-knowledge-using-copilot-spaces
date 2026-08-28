@@ -81,10 +81,22 @@ character sheet ──► lineup (canon)
   generate a per-location environment reference sheet and pass it as an
   additional image reference for every keyframe in that location.
 - **G7 Audio**: two-pass gain-matching against the approved mix (see
-  `film/ep1/scripts/design_v2.py` — measure per-event peaks, correct, verify
+  `audio/design_v2.py` — measure per-event peaks, correct, verify
   within 1 dB; beware measurement windows polluted by music fades). Final
   loudnorm I=-14:TP=-1.5:LRA=9. volumedetect sanity: overall mean ≈ −17 dB,
   peak < −1 dB, end-card window quiet.
+- **G8 Deck parity (auto-checked)**: the pitch deck is a downstream render of
+  the canonical assets — ANY artistic-direction or asset change (a fixed
+  keyframe, a re-adopted take, a revised sticker set) triggers a deck sweep
+  in the SAME work session, never later. Enforced by
+  `deck/img/manifest.json` (each deck image ↦ its canonical source + the
+  source's sha256 at derivation) and `python3 deck/check_parity.py`, which
+  reports STALE the moment a canonical source changes after its deck image
+  was derived, and UNMAPPED for any deck image without a declared source.
+  Run it before every deck commit; after intentionally refreshing deck
+  images, re-record hashes with `--update`. This gate exists because it was
+  missed twice on 2026-08-28: the title slide kept a pre-wheels-fix birth
+  frame, and the Ep2/Ep3 slides kept pre-cast-lock concept art.
 
 ## 5. Prompt blocks (copy-paste)
 

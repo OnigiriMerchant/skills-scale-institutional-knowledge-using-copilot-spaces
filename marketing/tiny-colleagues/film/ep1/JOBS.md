@@ -13,6 +13,8 @@ image references without regeneration. (CDN URLs expire; job IDs don't.)
 | Birth keyframe v5 | 0d15125a-9c10-4ee5-86d6-96a14b2d2c36 | Cast fix + freckle removal (superseded) |
 | Collab keyframe v3 | 54d00e78 (prefix) | Twirl scene source |
 | Gag still | afabd37a-9b42-4de1-8bde-d18b75f53efc | |
+| Ep2 night keyframe v2 (cast-locked) | 9ce6cb3e-9b48-4d7e-b871-f60d5c8e1999 | characters/night_keyframe_v2.png |
+| Ep3 kaiju keyframe v2 (cast-locked) | b7cc6034-54c2-4f82-8f1f-d23ecc5c31ed | characters/kaiju_keyframe_v2.png |
 
 ## Adopted video takes
 
