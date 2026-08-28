@@ -1,0 +1,10 @@
+# build products of film/ep1/scripts/rebuild.sh
+film/ep1/scripts/*.mp4
+film/ep1/scripts/*.txt
+film/ep1/scripts/*.wav
+film/ep1/audio/
+audio/designed_layer_v2_p1.wav
+deck/node_modules/
+# never commit API keys
+*.elkey
+.elkey
